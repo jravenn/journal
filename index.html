@@ -91,7 +91,8 @@ return win('🏆 '+esc(c.n),'mint',`<div class="big">${got} / ${c.days}</div>${b
 Home(){const h=new Date().getHours(),s=score(today),f=today.slice(0,8)+'01',ds=span({type:'m'}).map((_,i)=>add(f,i)).filter(d=>d.slice(0,7)==today.slice(0,7)),left=Math.ceil((dt('2027-01-01')-dt(today))/864e5),n=Math.round(dt(today)/864e5),x=day(today),nx=list('trip_').find(t=>t.date>=today);
 const tiles=[['My Day','🌞'],['Calendar','📅'],['Habits','🌱'],['Journal','📖'],['Week','🗓️'],['Money','👛'],['Timer','⏳'],['Progress','🪐'],['Trips','✈️'],['Challenges','🏆'],['Goals','🌟'],['Check-in','📝']];
 return`<p>${btn('go','💗 I don’t feel like it','Nudge')}</p><div class="desk"><div class="screen"><div id="time"></div><div>${dt(today).toLocaleDateString('en-IE',{weekday:'short',day:'numeric',month:'short'})}</div>${CAT}</div>
-${win('Good '+(h<12?'morning':h<18?'afternoon':'evening')+', Joy','pink',`<h3>${AFF[n%AFF.length]}</h3><p class="mut">${VERSES[n%VERSES.length][0]} is waiting on My Day.</p>`)}
+${win('Good '+(h<12?'morning':h<18?'afternoon':'evening')+', Joy','pink',`<h3>${AFF[n%AFF.length]}</h3><p class="mut">Today’s affirmation</p>`)}
+${win('Verse of the day','mint',`<h3>${VERSES[n%VERSES.length][1]}</h3><p class="mut">${VERSES[n%VERSES.length][0]}, World English Bible</p><p><a style="color:inherit" target="_blank" rel="noopener" href="https://www.biblegateway.com/passage/?version=NLT&search=${encodeURIComponent(VERSES[n%VERSES.length][0].replace('–','-'))}">Read this verse in the NLT</a></p>`)}
 <div class="tiles">${tiles.map(t=>`<button data-a="go" data-v="${t[0]}"><span aria-hidden="true">${t[1]}</span>${t[0]}</button>`).join('')}</div>
 ${top3()}
 ${win('Today’s habits '+(s.f+s.m)+' / '+s.n,'mint',bar(s.p)+due(today).slice(0,4).map(h=>`<p>${done(h.id,today)?'✅':'⬜'} ${esc(h.n)}</p>`).join('')+btn('go','View tracker','My Day'))}
