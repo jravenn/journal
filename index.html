@@ -1,347 +1,1069 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>My Journal</title>
-<meta name="claude:search" content="A cosy desk-themed habit and journal planner for 2027, with pastel windows, a clock, a sleeping cat, travel countdowns, mini challenges and a pixel farm where a rose is planted for each day of 2027. Track daily and weekly habits and their purpose, write reflections, read a daily Bible verse and affirmation, run a focus timer and review progress on a calendar. Warm pixel-style design with light and dark themes.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&family=Pixelify+Sans:wght@500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F7F4EF;--bg2:#EDE6DC;--card:#FBF9F5;--a:#B5A393;--br:#8B7765;--sage:#A6AD98;--tx:#40372F;--t2:#746C64;--ln:#E5DED4;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
-:root[data-theme=dark]{--bg:#242321;--bg2:#302E2A;--card:#38352F;--br:#D1C2B2;--tx:#F4EFE7;--t2:#B6ACA1;--ln:#49443D;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 'DM Sans',sans-serif}
-h1,h2,h3{font-family:Fraunces,serif;font-weight:400;margin:0 0 10px;line-height:1.25}h1{font-size:2rem}h2{font-size:1.25rem;margin-top:28px}
-nav{display:flex;gap:4px;overflow-x:auto;padding:10px 14px;background:var(--bg2)}
-main{max-width:820px;margin:auto;padding:24px 16px 60px}
-button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;max-width:100%}
-button{cursor:pointer;white-space:nowrap}button.on{background:var(--br);color:var(--bg);border-color:var(--br)}
-nav button{background:none;border:0}nav button.on{background:var(--br)}
-textarea,.full input{width:100%}textarea{min-height:70px;resize:vertical}
-label{display:block;margin:10px 0;color:var(--t2)}label>input,label>textarea,label>select{display:block;color:var(--tx)}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px 18px;margin:10px 0}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:140px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.grid label{margin:0}.grid input,.grid select{width:100%}
-.mut{color:var(--t2);font-size:.9rem}.bar{height:6px;background:var(--bg2);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sage)}
-.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;flex:none}.ring b{width:100px;height:100px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:1.6rem Fraunces,serif}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal button{padding:10px 0}
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:11px;gap:3px;overflow-x:auto;padding-bottom:8px}.heat i{border-radius:3px;background:var(--bg2)}
-#clock{width:240px;height:240px;margin:20px auto}#clock b{width:222px;height:222px;font-size:3rem}
-.verse{border:0;border-radius:120px 120px 20px 20px;padding:40px 26px 22px;text-align:center;background:color-mix(in srgb,var(--sage) 26%,var(--card))}
-.verse blockquote{margin:0 auto 8px;max-width:34ch;font:italic 1.45rem/1.5 Fraunces,serif}.verse div{text-align:left;border-top:1px solid var(--a);margin-top:16px;padding-top:6px}
-.affirm{margin:14px 0;padding:18px 22px;border:1px solid var(--a);border-radius:20px;outline:1px solid var(--ln);outline-offset:4px;text-align:center;font:1.2rem/1.5 Fraunces,serif;background:color-mix(in srgb,var(--a) 18%,var(--card))}
-body{background:radial-gradient(var(--dot) 1.5px,transparent 2px) 0 0/22px 22px,var(--wall);min-height:100vh}
-:root{--wall:#B9C0A4;--dot:#c9cfb6;--wood:#A9774E;--pink:#E9BDB9;--mint:#C3D3B4;--lilac:#CDC0DD;--peach:#EDCBA8}
-:root[data-theme=dark]{--wall:#2B2F27;--dot:#373c31;--wood:#4A3527;--pink:#6E4B4A;--mint:#4B5A43;--lilac:#51486A;--peach:#6B5138}
-h1,h2,h3{font-family:'Pixelify Sans',monospace;font-weight:500}
-main{background:var(--bg);border:3px solid var(--br);border-radius:18px;margin:14px auto 110px;width:calc(100% - 20px);padding:18px 14px}
-main.home{background:none;border:0;padding:0}
-button{border:2px solid var(--br);box-shadow:0 2px 0 var(--br)}
-.card{border:2px solid var(--br)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:2;justify-content:space-around;background:var(--wood);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
-nav button{background:var(--card);border:2px solid var(--br);padding:6px 8px;font-size:.8rem}
-.desk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
-.win{background:var(--card);border:2px solid var(--br);border-radius:14px;overflow:hidden;box-shadow:0 4px 0 rgba(60,40,20,.25)}
-.win>header{display:flex;justify-content:space-between;padding:5px 12px;border-bottom:2px solid var(--br);font-family:'Pixelify Sans',monospace}
-.win>div{padding:10px 12px}
-.screen{background:#2F4437;color:#F4EFD9;border:10px solid var(--card);outline:2px solid var(--br);border-radius:20px;text-align:center;padding:10px;font-family:'Pixelify Sans',monospace}
-#time{font-size:3rem}.screen svg{width:110px;display:block;margin:auto}
-.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;grid-column:1/-1}.tiles button{padding:8px 2px;font-size:.75rem;white-space:normal}.tiles span{display:block;font-size:1.7rem}
-.mini{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px}.mini b{background:var(--mint);border-radius:50%}
-.dots{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}.dots button{width:30px;height:30px;padding:0;font-size:.75rem;box-shadow:none;border-width:1px}.big{font:2.6rem "Pixelify Sans",monospace}
-html{-webkit-text-size-adjust:100%}button{touch-action:manipulation;min-height:44px}input,select,textarea{font-size:16px;min-height:44px}input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:130px}
-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;overflow:visible}nav button{padding:4px 0;font-size:11px;min-width:0}
-main{margin-bottom:calc(110px + env(safe-area-inset-bottom,0px))}.dots button{width:38px;height:38px;min-height:38px}
-@media(max-width:500px){h1{font-size:1.6rem}.tiles button{font-size:11px;padding:6px 0;min-width:0}}
-@media(min-width:900px){main.home{max-width:1120px}nav{padding-left:calc(50% - 360px);padding-right:calc(50% - 360px)}}
-.big-cal{gap:3px}.big-cal button{min-width:0;min-height:74px;padding:3px 1px;box-shadow:none;border-width:1px;display:flex;flex-direction:column;align-items:center;overflow:hidden}.big-cal small{font-size:10px;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis}.big-cal .trip{background:var(--lilac)}.big-cal .sel{border-width:3px}
-#fab{position:fixed;z-index:3;right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--br);color:var(--bg);font-size:28px;padding:0}
-#qa{position:fixed;z-index:4;left:10px;right:10px;max-width:520px;margin:auto;bottom:calc(82px + env(safe-area-inset-bottom,0px));max-height:65vh;overflow:auto}
-.f1,.f2{animation:flip .6s steps(1) infinite}.f2{animation-delay:-.3s}@keyframes flip{50%{opacity:0}}
-.hover{animation:hover 1.6s ease-in-out infinite alternate}@keyframes hover{to{transform:translate(6px,-7px)}}@media(prefers-reduced-motion:reduce){.f1,.hover{animation:none}.f2{display:none}}
-</style></head><body><nav id="nav"></nav><main id="m"></main><script>
-const $=s=>document.querySelector(s),KEY='journal2027';
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const dt=s=>new Date(s+'T12:00'),add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},mon=s=>add(s,-((dt(s).getDay()+6)%7));
-const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const CATS=['Fitness & Health','Nutrition & Supplements','Mindfulness & Faith','Learning & Development','Digital Wellness','Finance & Reflection'];
-const seed=[['Gym',0,'w',4,'15 minutes of movement'],['8,000–10,000 steps',0,'d',1,'A short walk'],['Sleep 7–8 hours',0,'d',1,'Be in bed on time'],['Hit protein target',1,'d',1,'One protein-rich meal'],['Creatine',1],['Vitamin D',1],['Magnesium glycinate',1],['Multivitamin',1],['Drink 2 litres of water',1,'d',1,'One glass now'],['Bible reading',2,'d',1,'1 passage'],['Daily journaling',2,'d',1,'Write one sentence'],['Read a book, 10–30 minutes',3,'d',1,'2 pages'],['Drums practice',3,'w',3,'5 minutes'],['No screen for first 30 minutes',4],['No screen for last 30 minutes',4],['Weekly financial check-in',5,'w',1,'Look at this week’s spending'],['Weekly lessons learned',5,'w',1,'Write one lesson']].map((h,i)=>({id:'h'+i,n:h[0],cat:h[1],type:h[2]||'d',target:h[3]||1,min:h[4]||'',why:'',who:'',benefit:'',neglect:'',desc:'',remind:'',days:'',paused:false,start:''}));
-if(seed[0])Object.assign(seed[0],{why:'I want to become stronger, healthier and more confident, and build a body that supports the life I want to live.',who:'I am someone who prioritises my health and keeps promises to myself.',benefit:'Strength, fitness, a healthy body and discipline.'});
-let S={habits:seed,log:{},day:{},wk:{},mo:{},set:{theme:'light',protein:100},focus:[],timer:null},canSave=true;
-try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){canSave=false}
-const save=()=>{later();try{if(canSave)localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}if(!canSave)$('#nav').dataset.err=1};
-let today=iso(new Date()),D=today,page='Home',edit=null,sure=null,q='';
-const day=(d=D)=>S.day[d]||{},wkd=()=>S.wk[mon(D)]||{};
-const done=(id,d)=>(S.log[d]||{})[id]||0;
-const due=d=>S.habits.filter(h=>!h.paused&&h.type=='d'&&(!h.start||h.start<=d)&&(!h.days||h.days.toLowerCase().includes(dt(d).toLocaleDateString('en-IE',{weekday:'short'}).slice(0,3).toLowerCase())));
-const score=d=>{const l=due(d),f=l.filter(h=>done(h.id,d)==1).length,m=l.filter(h=>done(h.id,d)==2).length;return{n:l.length,f,m,p:l.length?Math.round((f+m)/l.length*100):0}};
-const range=(a,n)=>Array.from({length:n},(_,i)=>add(a,i));
-const count=(id,ds)=>ds.filter(d=>done(id,d)==1).length;
-const span=h=>h.type=='m'?range(D.slice(0,8)+'01',new Date(dt(D).getFullYear(),dt(D).getMonth()+1,0).getDate()):range(mon(D),7);
-const bar=p=>`<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`;
-const field=(k,l,v,t='text')=>`<label>${l}<input type="${t}" data-k="${k}" value="${esc(v)}"></label>`;
-const area=(k,l,v)=>`<label>${l}<textarea data-k="${k}">${esc(v)}</textarea></label>`;
-const btn=(a,l,v='',on)=>`<button data-a="${a}" data-v="${v}" class="${on?'on':''}">${l}</button>`;
-const dateBar=()=>`<div class="row">${btn('shift','Previous','-1')}<input type="date" data-k="D" value="${D}" aria-label="Date">${btn('shift','Next','1')}${D!=today?btn('today','Today'):''}</div>`;
-const tick=h=>{const v=done(h.id,D),w=h.type!='d';return`<div class="card row"><div class="grow">${esc(h.n)}<div class="mut">${w?count(h.id,span(h))+' of '+h.target+' this '+(h.type=='m'?'month':'week'):'Minimum: '+esc(h.min||'not set')}${h.remind?', reminder '+esc(h.remind):''}</div>${w?bar(count(h.id,span(h))/h.target*100):''}</div>${btn('full','Done',h.id,v==1)}${btn('min','Minimum',h.id,v==2)}${btn('why','Why',h.id)}</div>`};
-const groups=l=>CATS.map((c,i)=>{const g=l.filter(h=>h.cat==i);return g.length?`<h2>${c}</h2>`+g.map(tick).join(''):''}).join('');
-const CAT='<svg viewBox="0 0 120 62" role="img" aria-label="Sleeping cat"><path d="M22 56V26L32 6l15 14h26L88 6l10 20v30z" fill="#F1DDBB" stroke="#6B4A35" stroke-width="3" stroke-linejoin="round"/><path d="M32 13v14l11-6zM88 13v14l-11-6z" fill="#D99A6C"/><path d="M39 36q6 6 12 0M69 36q6 6 12 0M56 44q4 5 8 0" fill="none" stroke="#6B4A35" stroke-width="3" stroke-linecap="round"/><ellipse cx="34" cy="56" rx="11" ry="6" fill="#fff"/><ellipse cx="86" cy="56" rx="11" ry="6" fill="#fff"/></svg>';
-const win=(t,c,b)=>`<section class="win"><header style="background:var(--${c})"><span>${t}</span><span aria-hidden="true">♡</span></header><div>${b}</div></section>`;
-const until=d=>Math.round((dt(d)-dt(today))/864e5);
-const list=p=>Object.keys(S.set).filter(k=>k.startsWith(p)).map(k=>({...S.set[k],k})).sort((a,b)=>(a.date||a.start).localeCompare(b.date||b.start));
-const rm=k=>btn('rm',sure==k?'Tap again to delete':'Delete',k);
-let nudge=null,freq='w',showDone=false,dtab='meals';
-const V={
-Diet(){const w=mon(D),x=S.wk[w]||{},items=Object.keys(x).filter(k=>k.startsWith('g_')).map(k=>({...x[k],k})).sort((a,b)=>(a.got?1:0)-(b.got?1:0)||a.shop.localeCompare(b.shop)),head=`<h1>My diet</h1><p class="row">${btn('dtab','Meals for the week','meals',dtab=='meals')}${btn('dtab','Grocery list','shop',dtab=='shop')}${btn('dtab','My meals','mine',dtab=='mine')}</p><p>Week of ${dt(w).toLocaleDateString('en-IE',{day:'numeric',month:'long',year:'numeric'})}</p><p class="row">${btn('shift','Previous week','-7')}${btn('shift','Next week','7')}${w!=mon(today)?btn('today','This week'):''}</p>`;
-if(dtab=='mine')return head.split('<p>Week of')[0]+recipes();
-if(dtab=='meals')return head+copier('meal_')+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map((d,i)=>win(d,['pink','peach','mint','lilac'][i%4],`<div class="grid">${[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks']].map(m=>`<div>${field('wk.meal_'+i+'_'+m[0],m[1],x['meal_'+i+'_'+m[0]])}${pick(i,m[0])}${x['meal_'+i+'_'+m[0]]?btn('clearmeal','Remove meal',i+'_'+m[0]):''}</div>`).join('')}</div>${dayCopy(x,i)}`)+'<p></p>').join('');
-const shops=[...new Set(items.filter(t=>!t.got).map(t=>t.shop))];const line=t=>`<div class="row" style="margin:6px 0"><span class="grow">${t.got?'<s>'+esc(t.n)+'</s>':esc(t.n)}${t.got&&t.shop?' <span class="mut">'+esc(t.shop)+'</span>':''}</span>${btn('got',t.got?'In basket ✓':'Got it',t.k,t.got)}${btn('ungrocery','Remove',t.k)}</div>`;
-return head+copier('g_')+win('Add an item','peach',`<div class="full"><label>Item<input id="in"></label><label>Where to buy it<input id="is" placeholder="Shop name"></label></div>${btn('grocery','Add to list')}<p id="msg" role="status"></p>`)+'<p></p>'+win('Grocery list ('+items.filter(t=>!t.got).length+' to buy)','mint',shops.map(s=>`<h3>${esc(s||'Any shop')}</h3>`+items.filter(t=>!t.got&&t.shop==s).map(line).join('')).join('')+items.filter(t=>t.got).map(line).join('')||'<p class="mut">Nothing on the list for this week yet.</p>')},
-Chores(){const names={w:'Weekly',m:'Monthly',q:'Quarterly'},per=freq=='w'?mon(today):freq=='m'?today.slice(0,7):today.slice(0,4)+'-Q'+Math.ceil(+today.slice(5,7)/3),l=list('chore_').filter(c=>c.f==freq),key=c=>'cd_'+c.k.slice(6)+'_'+per;return`<h1>Household chores</h1><p class="row">${Object.keys(names).map(f=>btn('freq',names[f],f,freq==f)).join('')}</p>${win(names[freq]+' chores '+l.filter(c=>S.set[key(c)]).length+' / '+l.length,'mint',(l.map(c=>`<div class="row" style="margin:8px 0"><div class="grow">${esc(c.n)}</div>${btn('tick',S.set[key(c)]?'Done ✓':'Mark done',key(c),S.set[key(c)])}${rm(c.k)}</div>`).join('')||'<p class="mut">No chores here yet.</p>')+`<p class="mut">Ticks start fresh each ${freq=='w'?'week':freq=='m'?'month':'quarter'}.</p>`)}<p></p>${win('Add a '+names[freq].toLowerCase()+' chore','peach',`<div class="full"><label>Chore<input id="hn"></label></div>${btn('chore','Add chore')}<p id="msg" role="status"></p>`)}`},
-Work(){const rank={High:0,Medium:1,Low:2},id=t=>t.k.slice(5),all=list('task_').sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||rank[a.p]-rank[b.p]),l=all.filter(t=>!!S.set['td_'+id(t)]==showDone);return`<h1>Work to-do</h1>${win('New task','lilac',`<div class="full"><label>Task name<input id="wn"></label><label>Priority<select id="wp"><option>High</option><option selected>Medium</option><option>Low</option></select></label><label>Deadline<input id="wd" type="date"></label></div>${btn('task','Add task')}<p id="msg" role="status"></p>`)}<p class="row">${btn('shown','To do','0',!showDone)}${btn('shown','Completed','1',showDone)}</p>`+(l.map(t=>win(esc(t.n),t.p=='High'?'pink':t.p=='Medium'?'peach':'mint',`<p>${t.p} priority · ${t.due?'Due '+dt(t.due).toLocaleDateString('en-IE',{day:'numeric',month:'short',year:'numeric'})+(!showDone&&t.due<today?' (past deadline)':!showDone&&t.due==today?' (today)':''):'No deadline'}</p><div class="full">${area('set.tc_'+id(t),'Comments',S.set['tc_'+id(t)])}</div><p class="row">${btn('tick',showDone?'Move back to to do':'Mark complete','td_'+id(t))}${rm(t.k)}</p>`)+'<p></p>').join('')||'<p class="mut">Nothing here.</p>')},
-Nudge(){D=today;const h=S.habits.find(h=>h.id==nudge&&!h.paused);return`<h1>When you don’t feel like it</h1><p>You don’t need to do it perfectly. Pick one habit.</p>${h?win(esc(h.n),'pink',`<p><b>Your why:</b> ${esc(h.why||'Not written yet. Add it under Habits.')}</p>${h.who?`<p><b>Who you’re becoming:</b> ${esc(h.who)}</p>`:''}<p class="big">${esc(h.min||'Just begin for two minutes')}</p><p class="row">${btn('min','I did the small one',h.id,done(h.id,today)==2)}${btn('full','I did it all',h.id,done(h.id,today)==1)}</p>`):''}<p class="row">${S.habits.filter(h=>!h.paused).map(h=>btn('nudge',esc(h.n),h.id,h.id==nudge)).join('')}</p>`},
-Goals(){return`<h1>My 2027 goals</h1>${win('New goal','peach',`<div class="full"><label>Goal<input id="gn"></label><label>Why it matters<textarea id="gw"></textarea></label></div>${btn('goal','Add goal')}<p id="msg" role="status"></p>`)}<p></p>`+list('goal_').map(g=>{const p='gl_'+g.k.slice(5)+'_';return win('🌟 '+esc(g.n),'mint',`<p>${esc(g.why)}</p><p class="mut">Tap the habits that support this goal.</p><p class="row">${S.habits.filter(h=>!h.paused||S.set[p+h.id]).map(h=>btn('tick',esc(h.n)+(S.set[p+h.id]?' · '+count(h.id,range(mon(today),7))+' this week':''),p+h.id,S.set[p+h.id])).join('')}</p>${rm(g.k)}`)+'<p></p>'}).join('')},
-'Check-in'(){const m=D.slice(0,7),ds=range(m+'-01',31).filter(d=>d.startsWith(m)),x=S.mo[m]||{};return`<h1>${dt(m+'-01').toLocaleDateString('en-IE',{month:'long',year:'numeric'})} check-in</h1><div class="row">${btn('month','Previous month',-1)}${btn('month','Next month',1)}</div><p>${ds.filter(d=>Object.keys(S.log[d]||{}).length).length} days you showed up.</p>`+S.habits.filter(h=>!h.paused||x['k_'+h.id]).map(h=>`<div class="card">${esc(h.n)}<div class="mut">${count(h.id,ds)} full, ${ds.filter(d=>done(h.id,d)==2).length} minimum</div><div class="row">${['Keep','Adjust','Let go'].map(c=>btn('choose',c,h.id+':'+c,x['k_'+h.id]==c)).join('')}${x['k_'+h.id]=='Adjust'?btn('why','Edit habit',h.id):''}${x['k_'+h.id]=='Let go'?btn('pause',h.paused?'Resume':'Pause it',h.id):''}</div></div>`).join('')+area('mo.well','What went well?',x.well)+area('mo.hard','What felt difficult?',x.hard)+area('mo.r','What will I change or introduce next month?',x.r)},
-Trips(){return`<h1>Travel countdowns</h1>${win('Plan a trip','lilac',`<div class="full"><label>Where to?<input id="tn" placeholder="Holiday name"></label><label>Departure date<input id="td" type="date" min="${today}"></label><label>Return date<input id="te" type="date" min="${today}"></label></div>${btn('trip','Start countdown')}<p id="msg" role="status"></p>`)}<p></p>`+list('trip_').map(t=>{const n=until(t.date);return win('✈️ '+esc(t.n),n<0?'mint':'pink',`<div class="big">${n<0?'💛':n}</div><p>${n>1?'days to go':n==1?'day to go':n==0?'Today is the day!':'Trip date has passed'}, ${dt(t.date).toLocaleDateString('en-IE',{day:'numeric',month:'long',year:'numeric'})}</p>${field('set.tr_'+t.k.slice(5),'Return date',endOf(t),'date')}${rm(t.k)}`)+'<p></p>'}).join('')},
-Challenges(){return`<h1>Mini challenges</h1>${win('New challenge','peach',`<div class="full"><label>My challenge<input id="cn" placeholder="e.g. Save money"></label><label>How many days?<input id="cd" type="number" min="1" max="366" value="30"></label><label>Start date<input id="cs" type="date" value="${today}"></label></div>${btn('chal','Start challenge')}<p id="msg" role="status"></p>`)}<p></p>`+list('ch_').map(c=>{const ds=range(c.start,c.days),got=ds.filter(d=>S.set['ci_'+c.k.slice(3)+'_'+d]).length,now=ds.indexOf(today),ci=d=>'ci_'+c.k.slice(3)+'_'+d;
-return win('🏆 '+esc(c.n),'mint',`<div class="big">${got} / ${c.days}</div>${bar(got/c.days*100)}<p>${got==c.days?'Challenge complete. Well done!':now>=0?'Day '+(now+1)+' of '+c.days:today<c.start?'Starts in '+until(c.start)+' days':'Finished: '+got+' days you showed up'}</p>${now>=0?btn('tick',S.set[ci(today)]?'Done today ✓':'Tick off today',ci(today),S.set[ci(today)]):''}<div class="dots">${ds.map((d,i)=>`<button data-a="tick" data-v="${ci(d)}" class="${S.set[ci(d)]?'on':''}" ${d>today?'disabled':''} aria-label="${d}">${i+1}</button>`).join('')}</div>${rm(c.k)}`)+'<p></p>'}).join('')},
-Home(){const h=new Date().getHours(),s=score(today),f=today.slice(0,8)+'01',ds=span({type:'m'}).map((_,i)=>add(f,i)).filter(d=>d.slice(0,7)==today.slice(0,7)),left=Math.ceil((dt('2027-01-01')-dt(today))/864e5),n=Math.round(dt(today)/864e5),x=day(today),nx=list('trip_').find(t=>t.date>=today);
-const tiles=[['My Day','🌞'],['Calendar','📅'],['Habits','🌱'],['Journal','📖'],['Week','🗓️'],['Money','👛'],['Timer','⏳'],['Progress','🪐'],['Trips','✈️'],['Challenges','🏆'],['Goals','🌟'],['Check-in','📝'],['Chores','🧺'],['Work','💼'],['Diet','🥗']];
-return`${backupNote()}<p>${btn('go','💗 I don’t feel like it','Nudge')}</p><div class="desk">${walk()}<div class="screen"><div id="time"></div><div>${dt(today).toLocaleDateString('en-IE',{weekday:'short',day:'numeric',month:'short'})}</div>${CAT}</div>
-${win('Good '+(h<12?'morning':h<18?'afternoon':'evening')+', Joy','pink',`<h3>${AFF[n%AFF.length]}</h3><p class="mut">Today’s affirmation</p>`)}
-${win('Verse of the day','mint',`<h3>${VERSES[n%VERSES.length][1]}</h3><p class="mut">${VERSES[n%VERSES.length][0]}, World English Bible</p><p><a style="color:inherit" target="_blank" rel="noopener" href="https://www.biblegateway.com/passage/?version=NLT&search=${encodeURIComponent(VERSES[n%VERSES.length][0].replace('–','-'))}">Read this verse in the NLT</a></p>`)}
-<div class="tiles">${tiles.map(t=>`<button data-a="go" data-v="${t[0]}"><span aria-hidden="true">${t[1]}</span>${t[0]}</button>`).join('')}</div>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Journal</title>
+    <meta name="claude:search"
+        content="A nude pink, floral desk-themed habit and journal planner for 2027, with pastel windows, a clock, a sleeping cat, travel countdowns, mini challenges and a pixel farm where a rose is planted for each day of 2027. Track daily and weekly habits and their purpose, write reflections, read a daily Bible verse and affirmation, run a focus timer and review progress on a calendar. Warm pixel-style design with light and dark themes.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&family=Pixelify+Sans:wght@500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F7F4EF;
+            --bg2: #EDE6DC;
+            --card: #FBF9F5;
+            --a: #B5A393;
+            --br: #8B7765;
+            --sage: #A6AD98;
+            --tx: #40372F;
+            --t2: #746C64;
+            --ln: #E5DED4;
+            box-sizing: border-box;
+            padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+            color-scheme: light
+        }
+
+        :root[data-theme=dark] {
+            --bg: #242321;
+            --bg2: #302E2A;
+            --card: #38352F;
+            --br: #D1C2B2;
+            --tx: #F4EFE7;
+            --t2: #B6ACA1;
+            --ln: #49443D;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--tx);
+            font: 15px/1.55 'DM Sans', sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Fraunces, serif;
+            font-weight: 400;
+            margin: 0 0 10px;
+            line-height: 1.25
+        }
+
+        h1 {
+            font-size: 2rem
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin-top: 28px
+        }
+
+        nav {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 10px 14px;
+            background: var(--bg2)
+        }
+
+        main {
+            max-width: 820px;
+            margin: auto;
+            padding: 24px 16px 60px
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+            color: inherit;
+            background: var(--card);
+            border: 1px solid var(--ln);
+            border-radius: 10px;
+            padding: 8px 12px;
+            max-width: 100%
+        }
+
+        button {
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+        button.on {
+            background: var(--br);
+            color: var(--bg);
+            border-color: var(--br)
+        }
+
+        nav button {
+            background: none;
+            border: 0
+        }
+
+        nav button.on {
+            background: var(--br)
+        }
+
+        textarea,
+        .full input {
+            width: 100%
+        }
+
+        textarea {
+            min-height: 70px;
+            resize: vertical
+        }
+
+        label {
+            display: block;
+            margin: 10px 0;
+            color: var(--t2)
+        }
+
+        label>input,
+        label>textarea,
+        label>select {
+            display: block;
+            color: var(--tx)
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--ln);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin: 10px 0
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .row>.grow {
+            flex: 1;
+            min-width: 140px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px
+        }
+
+        .grid label {
+            margin: 0
+        }
+
+        .grid input,
+        .grid select {
+            width: 100%
+        }
+
+        .mut {
+            color: var(--t2);
+            font-size: .9rem
+        }
+
+        .bar {
+            height: 6px;
+            background: var(--bg2);
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--sage)
+        }
+
+        .ring {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            flex: none
+        }
+
+        .ring b {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: grid;
+            place-items: center;
+            font: 1.6rem Fraunces, serif
+        }
+
+        .cal {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px
+        }
+
+        .cal button {
+            padding: 10px 0
+        }
+
+        .heat {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-rows: repeat(7, 11px);
+            grid-auto-columns: 11px;
+            gap: 3px;
+            overflow-x: auto;
+            padding-bottom: 8px
+        }
+
+        .heat i {
+            border-radius: 3px;
+            background: var(--bg2)
+        }
+
+        #clock {
+            width: 240px;
+            height: 240px;
+            margin: 20px auto
+        }
+
+        #clock b {
+            width: 222px;
+            height: 222px;
+            font-size: 3rem
+        }
+
+        .verse {
+            border: 0;
+            border-radius: 120px 120px 20px 20px;
+            padding: 40px 26px 22px;
+            text-align: center;
+            background: color-mix(in srgb, var(--sage) 26%, var(--card))
+        }
+
+        .verse blockquote {
+            margin: 0 auto 8px;
+            max-width: 34ch;
+            font: italic 1.45rem/1.5 Fraunces, serif
+        }
+
+        .verse div {
+            text-align: left;
+            border-top: 1px solid var(--a);
+            margin-top: 16px;
+            padding-top: 6px
+        }
+
+        .affirm {
+            margin: 14px 0;
+            padding: 18px 22px;
+            border: 1px solid var(--a);
+            border-radius: 20px;
+            outline: 1px solid var(--ln);
+            outline-offset: 4px;
+            text-align: center;
+            font: 1.2rem/1.5 Fraunces, serif;
+            background: color-mix(in srgb, var(--a) 18%, var(--card))
+        }
+
+        body {
+            background: radial-gradient(var(--dot) 1.5px, transparent 2px) 0 0/22px 22px, var(--wall);
+            min-height: 100vh
+        }
+
+        :root {
+            --wall: #B9C0A4;
+            --dot: #c9cfb6;
+            --wood: #A9774E;
+            --pink: #E9BDB9;
+            --mint: #C3D3B4;
+            --lilac: #CDC0DD;
+            --peach: #EDCBA8
+        }
+
+        :root[data-theme=dark] {
+            --wall: #2B2F27;
+            --dot: #373c31;
+            --wood: #4A3527;
+            --pink: #6E4B4A;
+            --mint: #4B5A43;
+            --lilac: #51486A;
+            --peach: #6B5138
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Pixelify Sans', monospace;
+            font-weight: 500
+        }
+
+        main {
+            background: var(--bg);
+            border: 3px solid var(--br);
+            border-radius: 18px;
+            margin: 14px auto 110px;
+            width: calc(100% - 20px);
+            padding: 18px 14px
+        }
+
+        main.home {
+            background: none;
+            border: 0;
+            padding: 0
+        }
+
+        button {
+            border: 2px solid var(--br);
+            box-shadow: 0 2px 0 var(--br)
+        }
+
+        .card {
+            border: 2px solid var(--br)
+        }
+
+        nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+            justify-content: space-around;
+            background: var(--wood);
+            padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px))
+        }
+
+        nav button {
+            background: var(--card);
+            border: 2px solid var(--br);
+            padding: 6px 8px;
+            font-size: .8rem
+        }
+
+        .desk {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            align-items: start
+        }
+
+        .win {
+            background: var(--card);
+            border: 2px solid var(--br);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 0 rgba(60, 40, 20, .25)
+        }
+
+        .win>header {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 12px;
+            border-bottom: 2px solid var(--br);
+            font-family: 'Pixelify Sans', monospace
+        }
+
+        .win>div {
+            padding: 10px 12px
+        }
+
+        .screen {
+            background: #2F4437;
+            color: #F4EFD9;
+            border: 10px solid var(--card);
+            outline: 2px solid var(--br);
+            border-radius: 20px;
+            text-align: center;
+            padding: 10px;
+            font-family: 'Pixelify Sans', monospace
+        }
+
+        #time {
+            font-size: 3rem
+        }
+
+        .screen svg {
+            width: 110px;
+            display: block;
+            margin: auto
+        }
+
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            grid-column: 1/-1
+        }
+
+        .tiles button {
+            padding: 8px 2px;
+            font-size: .75rem;
+            white-space: normal
+        }
+
+        .tiles span {
+            display: block;
+            font-size: 1.7rem
+        }
+
+        .mini {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            gap: 2px
+        }
+
+        .mini b {
+            background: var(--mint);
+            border-radius: 50%
+        }
+
+        .dots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 10px 0
+        }
+
+        .dots button {
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            font-size: .75rem;
+            box-shadow: none;
+            border-width: 1px
+        }
+
+        .big {
+            font: 2.6rem "Pixelify Sans", monospace
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%
+        }
+
+        button {
+            touch-action: manipulation;
+            min-height: 44px
+        }
+
+        input,
+        select,
+        textarea {
+            font-size: 16px;
+            min-height: 44px
+        }
+
+        input[type=date],
+        input[type=time] {
+            -webkit-appearance: none;
+            appearance: none;
+            min-width: 130px
+        }
+
+        nav {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 4px;
+            overflow: visible
+        }
+
+        nav button {
+            padding: 4px 0;
+            font-size: 11px;
+            min-width: 0
+        }
+
+        main {
+            margin-bottom: calc(110px + env(safe-area-inset-bottom, 0px))
+        }
+
+        .dots button {
+            width: 38px;
+            height: 38px;
+            min-height: 38px
+        }
+
+        @media(max-width:500px) {
+            h1 {
+                font-size: 1.6rem
+            }
+
+            .tiles button {
+                font-size: 11px;
+                padding: 6px 0;
+                min-width: 0
+            }
+        }
+
+        @media(min-width:900px) {
+            main.home {
+                max-width: 1120px
+            }
+
+            nav {
+                padding-left: calc(50% - 360px);
+                padding-right: calc(50% - 360px)
+            }
+        }
+
+        .big-cal {
+            gap: 3px
+        }
+
+        .big-cal button {
+            min-width: 0;
+            min-height: 74px;
+            padding: 3px 1px;
+            box-shadow: none;
+            border-width: 1px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden
+        }
+
+        .big-cal small {
+            font-size: 10px;
+            line-height: 1.3;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .big-cal .trip {
+            background: var(--lilac)
+        }
+
+        .big-cal .sel {
+            border-width: 3px
+        }
+
+        #fab {
+            position: fixed;
+            z-index: 3;
+            right: 14px;
+            bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--br);
+            color: var(--bg);
+            font-size: 28px;
+            padding: 0
+        }
+
+        #qa {
+            position: fixed;
+            z-index: 4;
+            left: 10px;
+            right: 10px;
+            max-width: 520px;
+            margin: auto;
+            bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+            max-height: 65vh;
+            overflow: auto
+        }
+
+        .f1,
+        .f2 {
+            animation: flip .6s steps(1) infinite
+        }
+
+        .f2 {
+            animation-delay: -.3s
+        }
+
+        @keyframes flip {
+            50% {
+                opacity: 0
+            }
+        }
+
+        .hover {
+            animation: hover 1.6s ease-in-out infinite alternate
+        }
+
+        @keyframes hover {
+            to {
+                transform: translate(6px, -7px)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .f1,
+            .hover {
+                animation: none
+            }
+
+            .f2 {
+                display: none
+            }
+        }
+
+        :root {
+            --bg: #FCF4F1;
+            --bg2: #F4E1DD;
+            --card: #FFF9F7;
+            --a: #D6A6A0;
+            --br: #A96F6B;
+            --sage: #D48C93;
+            --tx: #4A302F;
+            --t2: #85615E;
+            --ln: #EFD8D4;
+            --wall: #EDD0CA;
+            --dot: transparent;
+            --wood: #C8948F;
+            --pink: #F3C3C6;
+            --mint: #F5DAD1;
+            --lilac: #EACBD5;
+            --peach: #F8D5C3
+        }
+
+        :root[data-theme=dark] {
+            --bg: #2E2223;
+            --bg2: #3A2A2C;
+            --card: #433032;
+            --br: #E3B7B1;
+            --sage: #B86F78;
+            --tx: #FBEDEA;
+            --t2: #D3B3AF;
+            --ln: #5C4245;
+            --wall: #33252A;
+            --wood: #6E4548;
+            --pink: #7A474F;
+            --mint: #6A4945;
+            --lilac: #63434F;
+            --peach: #75493E
+        }
+
+        body {
+            background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%22140%22%3E%3Cg%20opacity%3D%22.55%22%3E%3Cg%20transform%3D%22translate%2830%2034%29%20scale%281%29%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23FFF6F3%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23FFF6F3%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23FFF6F3%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23FFF6F3%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23FFF6F3%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23F3CF8A%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28118%20104%29%20scale%280.7%29%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23E3A9AD%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23E3A9AD%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23E3A9AD%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23E3A9AD%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23E3A9AD%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23F3CF8A%22/%3E%3C/g%3E%3Cpath%20d%3D%22M84%2030q14%202%2016%2016q-14-2-16-16zM40%20112q-14%202-16%2016q14-2%2016-16z%22%20fill%3D%22%23B9BFA0%22/%3E%3C/g%3E%3C/svg%3E"), var(--wall)
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            right: -6px;
+            top: env(safe-area-inset-top, 0px);
+            width: 104px;
+            height: 96px;
+            background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%2296%22%3E%3Cpath%20d%3D%22M8%2082Q30%2050%2072%2040%22%20stroke%3D%22%23A9AE8C%22%20stroke-width%3D%223%22%20fill%3D%22none%22/%3E%3Cg%20transform%3D%22translate%2862%2038%29%20scale%281.6%29%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23E8A7B0%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23E8A7B0%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23E8A7B0%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23E8A7B0%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23E8A7B0%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23F3CF8A%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2830%2062%29%20scale%281.2%29%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23FBE3DE%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23FBE3DE%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23FBE3DE%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23FBE3DE%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23FBE3DE%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23F3CF8A%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2884%2070%29%20scale%280.9%29%22%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23D4878F%22%20transform%3D%22rotate%280%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23D4878F%22%20transform%3D%22rotate%2872%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23D4878F%22%20transform%3D%22rotate%28144%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23D4878F%22%20transform%3D%22rotate%28216%29%22/%3E%3Cellipse%20cy%3D%22-8%22%20rx%3D%225.5%22%20ry%3D%228%22%20fill%3D%22%23D4878F%22%20transform%3D%22rotate%28288%29%22/%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23F3CF8A%22/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: .9;
+            z-index: 1
+        }
+
+        .screen {
+            background: #8A545C
+        }
+
+        .win>header>span:first-child::before {
+            content: "🌸 "
+        }
+
+        h1::after,
+        h2::after {
+            content: " ❀";
+            color: var(--a)
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="nav"></nav>
+    <main id="m"></main>
+    <script>
+        const $ = s => document.querySelector(s), KEY = 'journal2027';
+        const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const dt = s => new Date(s + 'T12:00'), add = (s, n) => { const d = dt(s); d.setDate(d.getDate() + n); return iso(d) }, mon = s => add(s, -((dt(s).getDay() + 6) % 7));
+        const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const CATS = ['Fitness & Health', 'Nutrition & Supplements', 'Mindfulness & Faith', 'Learning & Development', 'Digital Wellness', 'Finance & Reflection'];
+        const seed = [['Gym', 0, 'w', 4, '15 minutes of movement'], ['8,000–10,000 steps', 0, 'd', 1, 'A short walk'], ['Sleep 7–8 hours', 0, 'd', 1, 'Be in bed on time'], ['Hit protein target', 1, 'd', 1, 'One protein-rich meal'], ['Creatine', 1], ['Vitamin D', 1], ['Magnesium glycinate', 1], ['Multivitamin', 1], ['Drink 2 litres of water', 1, 'd', 1, 'One glass now'], ['Bible reading', 2, 'd', 1, '1 passage'], ['Daily journaling', 2, 'd', 1, 'Write one sentence'], ['Read a book, 10–30 minutes', 3, 'd', 1, '2 pages'], ['Drums practice', 3, 'w', 3, '5 minutes'], ['No screen for first 30 minutes', 4], ['No screen for last 30 minutes', 4], ['Weekly financial check-in', 5, 'w', 1, 'Look at this week’s spending'], ['Weekly lessons learned', 5, 'w', 1, 'Write one lesson']].map((h, i) => ({ id: 'h' + i, n: h[0], cat: h[1], type: h[2] || 'd', target: h[3] || 1, min: h[4] || '', why: '', who: '', benefit: '', neglect: '', desc: '', remind: '', days: '', paused: false, start: '' }));
+        if (seed[0]) Object.assign(seed[0], { why: 'I want to become stronger, healthier and more confident, and build a body that supports the life I want to live.', who: 'I am someone who prioritises my health and keeps promises to myself.', benefit: 'Strength, fitness, a healthy body and discipline.' });
+        let S = { habits: seed, log: {}, day: {}, wk: {}, mo: {}, set: { theme: 'light', protein: 100 }, focus: [], timer: null }, canSave = true;
+        try { const r = localStorage.getItem(KEY); if (r) S = { ...S, ...JSON.parse(r) } } catch (e) { canSave = false }
+        const save = () => { later(); try { if (canSave) localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { canSave = false } if (!canSave) $('#nav').dataset.err = 1 };
+        let today = iso(new Date()), D = today, page = 'Home', edit = null, sure = null, q = '';
+        const day = (d = D) => S.day[d] || {}, wkd = () => S.wk[mon(D)] || {};
+        const done = (id, d) => (S.log[d] || {})[id] || 0;
+        const due = d => S.habits.filter(h => !h.paused && h.type == 'd' && (!h.start || h.start <= d) && (!h.days || h.days.toLowerCase().includes(dt(d).toLocaleDateString('en-IE', { weekday: 'short' }).slice(0, 3).toLowerCase())));
+        const score = d => { const l = due(d), f = l.filter(h => done(h.id, d) == 1).length, m = l.filter(h => done(h.id, d) == 2).length; return { n: l.length, f, m, p: l.length ? Math.round((f + m) / l.length * 100) : 0 } };
+        const range = (a, n) => Array.from({ length: n }, (_, i) => add(a, i));
+        const count = (id, ds) => ds.filter(d => done(id, d) == 1).length;
+        const span = h => h.type == 'm' ? range(D.slice(0, 8) + '01', new Date(dt(D).getFullYear(), dt(D).getMonth() + 1, 0).getDate()) : range(mon(D), 7);
+        const bar = p => `<div class="bar"><i style="width:${Math.min(100, p)}%"></i></div>`;
+        const field = (k, l, v, t = 'text') => `<label>${l}<input type="${t}" data-k="${k}" value="${esc(v)}"></label>`;
+        const area = (k, l, v) => `<label>${l}<textarea data-k="${k}">${esc(v)}</textarea></label>`;
+        const btn = (a, l, v = '', on) => `<button data-a="${a}" data-v="${v}" class="${on ? 'on' : ''}">${l}</button>`;
+        const dateBar = () => `<div class="row">${btn('shift', 'Previous', '-1')}<input type="date" data-k="D" value="${D}" aria-label="Date">${btn('shift', 'Next', '1')}${D != today ? btn('today', 'Today') : ''}</div>`;
+        const tick = h => { const v = done(h.id, D), w = h.type != 'd'; return `<div class="card row"><div class="grow">${esc(h.n)}<div class="mut">${w ? count(h.id, span(h)) + ' of ' + h.target + ' this ' + (h.type == 'm' ? 'month' : 'week') : 'Minimum: ' + esc(h.min || 'not set')}${h.remind ? ', reminder ' + esc(h.remind) : ''}</div>${w ? bar(count(h.id, span(h)) / h.target * 100) : ''}</div>${btn('full', 'Done', h.id, v == 1)}${btn('min', 'Minimum', h.id, v == 2)}${btn('why', 'Why', h.id)}</div>` };
+        const groups = l => CATS.map((c, i) => { const g = l.filter(h => h.cat == i); return g.length ? `<h2>${c}</h2>` + g.map(tick).join('') : '' }).join('');
+        const CAT = '<svg viewBox="0 0 120 62" role="img" aria-label="Sleeping cat"><path d="M22 56V26L32 6l15 14h26L88 6l10 20v30z" fill="#F1DDBB" stroke="#6B4A35" stroke-width="3" stroke-linejoin="round"/><path d="M32 13v14l11-6zM88 13v14l-11-6z" fill="#D99A6C"/><path d="M39 36q6 6 12 0M69 36q6 6 12 0M56 44q4 5 8 0" fill="none" stroke="#6B4A35" stroke-width="3" stroke-linecap="round"/><ellipse cx="34" cy="56" rx="11" ry="6" fill="#fff"/><ellipse cx="86" cy="56" rx="11" ry="6" fill="#fff"/></svg>';
+        const win = (t, c, b) => `<section class="win"><header style="background:var(--${c})"><span>${t}</span><span aria-hidden="true">♡</span></header><div>${b}</div></section>`;
+        const until = d => Math.round((dt(d) - dt(today)) / 864e5);
+        const list = p => Object.keys(S.set).filter(k => k.startsWith(p)).map(k => ({ ...S.set[k], k })).sort((a, b) => (a.date || a.start).localeCompare(b.date || b.start));
+        const rm = k => btn('rm', sure == k ? 'Tap again to delete' : 'Delete', k);
+        let nudge = null, freq = 'w', showDone = false, dtab = 'meals';
+        const V = {
+            Diet() {
+                const w = mon(D), x = S.wk[w] || {}, items = Object.keys(x).filter(k => k.startsWith('g_')).map(k => ({ ...x[k], k })).sort((a, b) => (a.got ? 1 : 0) - (b.got ? 1 : 0) || a.shop.localeCompare(b.shop)), head = `<h1>My diet</h1><p class="row">${btn('dtab', 'Meals for the week', 'meals', dtab == 'meals')}${btn('dtab', 'Grocery list', 'shop', dtab == 'shop')}${btn('dtab', 'My meals', 'mine', dtab == 'mine')}</p><p>Week of ${dt(w).toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric' })}</p><p class="row">${btn('shift', 'Previous week', '-7')}${btn('shift', 'Next week', '7')}${w != mon(today) ? btn('today', 'This week') : ''}</p>`;
+                if (dtab == 'mine') return head.split('<p>Week of')[0] + recipes();
+                if (dtab == 'meals') return head + copier('meal_') + ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d, i) => win(d, ['pink', 'peach', 'mint', 'lilac'][i % 4], `<div class="grid">${[['b', 'Breakfast'], ['l', 'Lunch'], ['d', 'Dinner'], ['s', 'Snacks']].map(m => `<div>${field('wk.meal_' + i + '_' + m[0], m[1], x['meal_' + i + '_' + m[0]])}${pick(i, m[0])}${x['meal_' + i + '_' + m[0]] ? btn('clearmeal', 'Remove meal', i + '_' + m[0]) : ''}</div>`).join('')}</div>${dayCopy(x, i)}`) + '<p></p>').join('');
+                const shops = [...new Set(items.filter(t => !t.got).map(t => t.shop))]; const line = t => `<div class="row" style="margin:6px 0"><span class="grow">${t.got ? '<s>' + esc(t.n) + '</s>' : esc(t.n)}${t.got && t.shop ? ' <span class="mut">' + esc(t.shop) + '</span>' : ''}</span>${btn('got', t.got ? 'In basket ✓' : 'Got it', t.k, t.got)}${btn('ungrocery', 'Remove', t.k)}</div>`;
+                return head + copier('g_') + win('Add an item', 'peach', `<div class="full"><label>Item<input id="in"></label><label>Where to buy it<input id="is" placeholder="Shop name"></label></div>${btn('grocery', 'Add to list')}<p id="msg" role="status"></p>`) + '<p></p>' + win('Grocery list (' + items.filter(t => !t.got).length + ' to buy)', 'mint', shops.map(s => `<h3>${esc(s || 'Any shop')}</h3>` + items.filter(t => !t.got && t.shop == s).map(line).join('')).join('') + items.filter(t => t.got).map(line).join('') || '<p class="mut">Nothing on the list for this week yet.</p>')
+            },
+            Chores() { const names = { w: 'Weekly', m: 'Monthly', q: 'Quarterly' }, per = freq == 'w' ? mon(today) : freq == 'm' ? today.slice(0, 7) : today.slice(0, 4) + '-Q' + Math.ceil(+today.slice(5, 7) / 3), l = list('chore_').filter(c => c.f == freq), key = c => 'cd_' + c.k.slice(6) + '_' + per; return `<h1>Household chores</h1><p class="row">${Object.keys(names).map(f => btn('freq', names[f], f, freq == f)).join('')}</p>${win(names[freq] + ' chores ' + l.filter(c => S.set[key(c)]).length + ' / ' + l.length, 'mint', (l.map(c => `<div class="row" style="margin:8px 0"><div class="grow">${esc(c.n)}</div>${btn('tick', S.set[key(c)] ? 'Done ✓' : 'Mark done', key(c), S.set[key(c)])}${rm(c.k)}</div>`).join('') || '<p class="mut">No chores here yet.</p>') + `<p class="mut">Ticks start fresh each ${freq == 'w' ? 'week' : freq == 'm' ? 'month' : 'quarter'}.</p>`)}<p></p>${win('Add a ' + names[freq].toLowerCase() + ' chore', 'peach', `<div class="full"><label>Chore<input id="hn"></label></div>${btn('chore', 'Add chore')}<p id="msg" role="status"></p>`)}` },
+            Work() { const rank = { High: 0, Medium: 1, Low: 2 }, id = t => t.k.slice(5), all = list('task_').sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || rank[a.p] - rank[b.p]), l = all.filter(t => !!S.set['td_' + id(t)] == showDone); return `<h1>Work to-do</h1>${win('New task', 'lilac', `<div class="full"><label>Task name<input id="wn"></label><label>Priority<select id="wp"><option>High</option><option selected>Medium</option><option>Low</option></select></label><label>Deadline<input id="wd" type="date"></label></div>${btn('task', 'Add task')}<p id="msg" role="status"></p>`)}<p class="row">${btn('shown', 'To do', '0', !showDone)}${btn('shown', 'Completed', '1', showDone)}</p>` + (l.map(t => win(esc(t.n), t.p == 'High' ? 'pink' : t.p == 'Medium' ? 'peach' : 'mint', `<p>${t.p} priority · ${t.due ? 'Due ' + dt(t.due).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) + (!showDone && t.due < today ? ' (past deadline)' : !showDone && t.due == today ? ' (today)' : '') : 'No deadline'}</p><div class="full">${area('set.tc_' + id(t), 'Comments', S.set['tc_' + id(t)])}</div><p class="row">${btn('tick', showDone ? 'Move back to to do' : 'Mark complete', 'td_' + id(t))}${rm(t.k)}</p>`) + '<p></p>').join('') || '<p class="mut">Nothing here.</p>') },
+            Nudge() { D = today; const h = S.habits.find(h => h.id == nudge && !h.paused); return `<h1>When you don’t feel like it</h1><p>You don’t need to do it perfectly. Pick one habit.</p>${h ? win(esc(h.n), 'pink', `<p><b>Your why:</b> ${esc(h.why || 'Not written yet. Add it under Habits.')}</p>${h.who ? `<p><b>Who you’re becoming:</b> ${esc(h.who)}</p>` : ''}<p class="big">${esc(h.min || 'Just begin for two minutes')}</p><p class="row">${btn('min', 'I did the small one', h.id, done(h.id, today) == 2)}${btn('full', 'I did it all', h.id, done(h.id, today) == 1)}</p>`) : ''}<p class="row">${S.habits.filter(h => !h.paused).map(h => btn('nudge', esc(h.n), h.id, h.id == nudge)).join('')}</p>` },
+            Goals() { return `<h1>My 2027 goals</h1>${win('New goal', 'peach', `<div class="full"><label>Goal<input id="gn"></label><label>Why it matters<textarea id="gw"></textarea></label></div>${btn('goal', 'Add goal')}<p id="msg" role="status"></p>`)}<p></p>` + list('goal_').map(g => { const p = 'gl_' + g.k.slice(5) + '_'; return win('🌟 ' + esc(g.n), 'mint', `<p>${esc(g.why)}</p><p class="mut">Tap the habits that support this goal.</p><p class="row">${S.habits.filter(h => !h.paused || S.set[p + h.id]).map(h => btn('tick', esc(h.n) + (S.set[p + h.id] ? ' · ' + count(h.id, range(mon(today), 7)) + ' this week' : ''), p + h.id, S.set[p + h.id])).join('')}</p>${rm(g.k)}`) + '<p></p>' }).join('') },
+            'Check-in'() { const m = D.slice(0, 7), ds = range(m + '-01', 31).filter(d => d.startsWith(m)), x = S.mo[m] || {}; return `<h1>${dt(m + '-01').toLocaleDateString('en-IE', { month: 'long', year: 'numeric' })} check-in</h1><div class="row">${btn('month', 'Previous month', -1)}${btn('month', 'Next month', 1)}</div><p>${ds.filter(d => Object.keys(S.log[d] || {}).length).length} days you showed up.</p>` + S.habits.filter(h => !h.paused || x['k_' + h.id]).map(h => `<div class="card">${esc(h.n)}<div class="mut">${count(h.id, ds)} full, ${ds.filter(d => done(h.id, d) == 2).length} minimum</div><div class="row">${['Keep', 'Adjust', 'Let go'].map(c => btn('choose', c, h.id + ':' + c, x['k_' + h.id] == c)).join('')}${x['k_' + h.id] == 'Adjust' ? btn('why', 'Edit habit', h.id) : ''}${x['k_' + h.id] == 'Let go' ? btn('pause', h.paused ? 'Resume' : 'Pause it', h.id) : ''}</div></div>`).join('') + area('mo.well', 'What went well?', x.well) + area('mo.hard', 'What felt difficult?', x.hard) + area('mo.r', 'What will I change or introduce next month?', x.r) },
+            Trips() { return `<h1>Travel countdowns</h1>${win('Plan a trip', 'lilac', `<div class="full"><label>Where to?<input id="tn" placeholder="Holiday name"></label><label>Departure date<input id="td" type="date" min="${today}"></label><label>Return date<input id="te" type="date" min="${today}"></label></div>${btn('trip', 'Start countdown')}<p id="msg" role="status"></p>`)}<p></p>` + list('trip_').map(t => { const n = until(t.date); return win('✈️ ' + esc(t.n), n < 0 ? 'mint' : 'pink', `<div class="big">${n < 0 ? '💛' : n}</div><p>${n > 1 ? 'days to go' : n == 1 ? 'day to go' : n == 0 ? 'Today is the day!' : 'Trip date has passed'}, ${dt(t.date).toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric' })}</p>${field('set.tr_' + t.k.slice(5), 'Return date', endOf(t), 'date')}${rm(t.k)}`) + '<p></p>' }).join('') },
+            Challenges() {
+                return `<h1>Mini challenges</h1>${win('New challenge', 'peach', `<div class="full"><label>My challenge<input id="cn" placeholder="e.g. Save money"></label><label>How many days?<input id="cd" type="number" min="1" max="366" value="30"></label><label>Start date<input id="cs" type="date" value="${today}"></label></div>${btn('chal', 'Start challenge')}<p id="msg" role="status"></p>`)}<p></p>` + list('ch_').map(c => {
+                    const ds = range(c.start, c.days), got = ds.filter(d => S.set['ci_' + c.k.slice(3) + '_' + d]).length, now = ds.indexOf(today), ci = d => 'ci_' + c.k.slice(3) + '_' + d;
+                    return win('🏆 ' + esc(c.n), 'mint', `<div class="big">${got} / ${c.days}</div>${bar(got / c.days * 100)}<p>${got == c.days ? 'Challenge complete. Well done!' : now >= 0 ? 'Day ' + (now + 1) + ' of ' + c.days : today < c.start ? 'Starts in ' + until(c.start) + ' days' : 'Finished: ' + got + ' days you showed up'}</p>${now >= 0 ? btn('tick', S.set[ci(today)] ? 'Done today ✓' : 'Tick off today', ci(today), S.set[ci(today)]) : ''}<div class="dots">${ds.map((d, i) => `<button data-a="tick" data-v="${ci(d)}" class="${S.set[ci(d)] ? 'on' : ''}" ${d > today ? 'disabled' : ''} aria-label="${d}">${i + 1}</button>`).join('')}</div>${rm(c.k)}`) + '<p></p>'
+                }).join('')
+            },
+            Home() {
+                const h = new Date().getHours(), s = score(today), f = today.slice(0, 8) + '01', ds = span({ type: 'm' }).map((_, i) => add(f, i)).filter(d => d.slice(0, 7) == today.slice(0, 7)), left = Math.ceil((dt('2027-01-01') - dt(today)) / 864e5), n = Math.round(dt(today) / 864e5), x = day(today), nx = list('trip_').find(t => t.date >= today);
+                const tiles = [['My Day', '🌞'], ['Calendar', '📅'], ['Habits', '🌱'], ['Journal', '📖'], ['Week', '🗓️'], ['Money', '👛'], ['Timer', '⏳'], ['Progress', '🪐'], ['Trips', '✈️'], ['Challenges', '🏆'], ['Goals', '🌟'], ['Check-in', '📝'], ['Chores', '🧺'], ['Work', '💼'], ['Diet', '🥗']];
+                return `${backupNote()}<p>${btn('go', '💗 I don’t feel like it', 'Nudge')}</p><div class="desk">${walk()}<div class="screen"><div id="time"></div><div>${dt(today).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' })}</div>${CAT}</div>
+${win('Good ' + (h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening') + ', Joy', 'pink', `<h3>${AFF[n % AFF.length]}</h3><p class="mut">Today’s affirmation</p>`)}
+${win('Verse of the day', 'mint', `<h3>${VERSES[n % VERSES.length][1]}</h3><p class="mut">${VERSES[n % VERSES.length][0]}, World English Bible</p><p><a style="color:inherit" target="_blank" rel="noopener" href="https://www.biblegateway.com/passage/?version=NLT&search=${encodeURIComponent(VERSES[n % VERSES.length][0].replace('–', '-'))}">Read this verse in the NLT</a></p>`)}
+<div class="tiles">${tiles.map(t => `<button data-a="go" data-v="${t[0]}"><span aria-hidden="true">${t[1]}</span>${t[0]}</button>`).join('')}</div>
 ${top3()}
-${win('Today’s habits '+(s.f+s.m)+' / '+s.n,'mint',bar(s.p)+`<p>${due(today).filter(h=>!done(h.id,today)).map(h=>'⬜ '+esc(h.n)).join('<br>')||'All done for today.'}</p>`+btn('go','View tracker','My Day'))}
+${win('Today’s habits ' + (s.f + s.m) + ' / ' + s.n, 'mint', bar(s.p) + `<p>${due(today).filter(h => !done(h.id, today)).map(h => '⬜ ' + esc(h.n)).join('<br>') || 'All done for today.'}</p>` + btn('go', 'View tracker', 'My Day'))}
 ${glance()}
-${win('Today’s intentions','peach',[x.p1,x.p2,x.p3].filter(Boolean).map(p=>`<p>🌷 ${esc(p)}</p>`).join('')||'<p class="mut">Add up to three on My Day.</p>')}
-${win(dt(today).toLocaleDateString('en-IE',{month:'long',year:'numeric'}),'pink',`<div class="mini">${'MTWTFSS'.split('').map(c=>`<small>${c}</small>`).join('')}${'<span></span>'.repeat((dt(ds[0]).getDay()+6)%7)}${ds.map(d=>d==today?`<b>${+d.slice(8)}</b>`:`<span>${+d.slice(8)}</span>`).join('')}</div>`)}
-${win('Countdown','lilac',nx?`<h1>✈️ ${until(nx.date)}</h1><p>${until(nx.date)?'days until '+esc(nx.n):esc(nx.n)+' is today!'}</p>`:`<h1>🎁 ${left>0?left:0}</h1><p>${left>0?'days until 2027 begins':'2027 is here'}</p>`)}
-${win('Quick note','peach',area('set.note','Pinned',S.set.note))}</div>`},
-'My Day'(){const s=score(D),x=day(),h=new Date().getHours(),msg=['Small promises kept to yourself become a life you can be proud of.','You don’t need to do everything perfectly. Just keep showing up.','Start with the next small thing.','Rest is part of a life you can sustain.','Today is enough to work with.'];
-const last=Object.keys(S.log).filter(d=>d<today&&Object.keys(S.log[d]).length).sort().pop();
-return`<h1>Good ${h<12?'morning':h<18?'afternoon':'evening'}, Joy.</h1><p>${msg[dt(D).getDate()%5]}</p>${inspire()}${last&&last<add(today,-2)?'<div class="card">You don’t need to make up for the days you missed. Just start with today.</div>':''}${dateBar()}
-<div class="row" style="margin-top:18px"><div class="ring" style="background:conic-gradient(var(--sage) ${s.p}%,var(--bg2) 0)"><b>${s.p}%</b></div><div class="grow"><h3>${s.f+s.m} of ${s.n} daily intentions</h3><div class="mut">${s.f} full, ${s.m} minimum, ${s.n-s.f-s.m} remaining<br>Journal ${x.j0||x.note?'started':'not yet written'}</div></div></div>
-<h2>Today’s intentions</h2><div class="full">${field('day.p1','My main priority',x.p1)}${field('day.p2','Something to improve',x.p2)}${field('day.p3','One thing for myself',x.p3)}</div>
-${groups(S.habits.filter(h=>!h.paused))}
-<h2>Wellness log</h2><div class="card grid">${field('day.steps','Steps (goal 8,000–10,000)',x.steps,'number')}${field('day.protein','Protein g (goal '+S.set.protein+')',x.protein,'number')}${field('day.read','Reading minutes',x.read,'number')}${field('day.pages','Pages read',x.pages,'number')}${field('day.bed','Bedtime',x.bed,'time')}${field('day.wake','Wake-up',x.wake,'time')}${field('day.quality','Sleep quality (1–5)',x.quality,'number')}</div>
-<p>Sleep: ${sleep(x)?sleep(x).toFixed(1)+' hours':'not logged'}. Water: ${(x.water||0)/1000} of 2 L</p>${bar((x.water||0)/20)}<p class="row">${btn('water','+250 ml',250)}${btn('water','+500 ml',500)}${btn('water','+1 L',1000)}${btn('water','Undo 250 ml',-250)}</p>
-${area('day.gym','Workout: type, duration, exercises, how it felt',x.gym)}${area('day.drums','Drums: duration, what went well, struggles, next time',x.drums)}${area('day.book','Book, author, notes',x.book)}
-<div class="card">Before you finish today, take a moment to reflect. ${btn('go','Open journal','Journal')}</div>`},
-Habits(){if(edit){const h=S.habits.find(h=>h.id==edit),p='h.';return`${btn('back','Back to habits')}<h1 style="margin-top:14px">${esc(h.n)}</h1><div class="card"><h3>When I don’t feel like it</h3><p>${esc(h.why||'Add your reason below, in your own words.')}</p><p>${esc(h.who)}</p><p><b>Smallest version:</b> ${esc(h.min||'not set yet')}</p><p class="mut">Are you busy, tired, avoiding discomfort or low on motivation? Any answer is allowed. Pick the version that fits today.</p></div><div class="full">${field(p+'n','Name',h.n)}<label>Category<select data-k="h.cat">${CATS.map((c,i)=>`<option value="${i}" ${h.cat==i?'selected':''}>${c}</option>`).join('')}</select></label><label>Frequency<select data-k="h.type">${[['d','Daily or specific days'],['w','Times per week'],['m','Times per month']].map(o=>`<option value="${o[0]}" ${h.type==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>${field(p+'target','Weekly or monthly target',h.target,'number')}${field(p+'days','Specific days, e.g. Mon Wed Fri (blank means every day)',h.days)}${field(p+'start','Start date',h.start,'date')}${field(p+'remind','Reminder time (shown in app only)',h.remind,'time')}</div>${area(p+'desc','Description',h.desc)}${area(p+'why','Why am I building this habit?',h.why)}${area(p+'who','Who am I becoming?',h.who)}${area(p+'benefit','How will it improve my life long term?',h.benefit)}${area(p+'neglect','What happens if I keep neglecting it?',h.neglect)}${area(p+'min','Smallest version for a difficult day',h.min)}<p>Full completions so far: ${count(h.id,Object.keys(S.log))}. Minimum: ${Object.keys(S.log).filter(d=>done(h.id,d)==2).length}.</p><div class="row">${btn('pause',h.paused?'Resume habit':'Pause habit')}${btn('up','Move up')}${btn('del',sure==h.id?'Tap again to delete':'Delete habit')}</div>`}
-return`<h1>My habits and why</h1><p>Open a habit to edit it or reread your reason.</p>${btn('new','Add habit')}`+CATS.map((c,i)=>`<h2>${c}</h2>`+S.habits.filter(h=>h.cat==i).map(h=>`<div class="card row"><div class="grow">${esc(h.n)}<div class="mut">${h.paused?'Paused':h.type=='d'?(esc(h.days)||'Daily'):h.target+' per '+(h.type=='w'?'week':'month')}</div></div>${btn('why','Open',h.id)}</div>`).join('')).join('')},
-Calendar(){const f=D.slice(0,8)+'01',n=range(f,31).filter(d=>d.slice(0,7)==D.slice(0,7)),tr=trips(D),g=gym(D),sc=score(D),tasks=list('task_').filter(t=>t.due==D&&!S.set['td_'+t.k.slice(5)]);
-return`<h1>${dt(D).toLocaleDateString('en-IE',{month:'long',year:'numeric'})}</h1><p class="mut">${n.filter(d=>score(d).p>=80).length} consistent days · ${count('h0',n)} gym sessions · ${count('h12',n)} drum sessions</p><div class="row">${btn('month','Previous month',-1)}${btn('month','Next month',1)}${btn('seltoday','Today')}</div><p></p><div class="cal big-cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(c=>`<span class="mut">${c}</span>`).join('')}${'<span></span>'.repeat((dt(f).getDay()+6)%7)}${n.map(d=>{const p=score(d).p,t=trips(d)[0],w=gym(d);return`<button data-a="sel" data-v="${d}" class="${t?'trip':''} ${d==D?'sel':''}" ${p&&!t?`style="background:color-mix(in srgb,var(--sage) ${p}%,var(--card))"`:''} aria-label="${d}"><b>${+d.slice(8)}${d==today?' •':''}</b>${t?`<small>✈️ ${esc(t.n)}</small>`:''}${w&&w!='Rest'?`<small>${done('h0',d)?'✅':'🏋️'} ${w}</small>`:''}${p?`<small>${p}%</small>`:''}${day(d).j0||day(d).note?'<small>📖</small>':''}</button>`}).join('')}</div>
+${win('Today’s intentions', 'peach', [x.p1, x.p2, x.p3].filter(Boolean).map(p => `<p>🌷 ${esc(p)}</p>`).join('') || '<p class="mut">Add up to three on My Day.</p>')}
+${win(dt(today).toLocaleDateString('en-IE', { month: 'long', year: 'numeric' }), 'pink', `<div class="mini">${'MTWTFSS'.split('').map(c => `<small>${c}</small>`).join('')}${'<span></span>'.repeat((dt(ds[0]).getDay() + 6) % 7)}${ds.map(d => d == today ? `<b>${+d.slice(8)}</b>` : `<span>${+d.slice(8)}</span>`).join('')}</div>`)}
+${win('Countdown', 'lilac', nx ? `<h1>✈️ ${until(nx.date)}</h1><p>${until(nx.date) ? 'days until ' + esc(nx.n) : esc(nx.n) + ' is today!'}</p>` : `<h1>🎁 ${left > 0 ? left : 0}</h1><p>${left > 0 ? 'days until 2027 begins' : '2027 is here'}</p>`)}
+${win('Quick note', 'peach', area('set.note', 'Pinned', S.set.note))}</div>`
+            },
+            'My Day'() {
+                const s = score(D), x = day(), h = new Date().getHours(), msg = ['Small promises kept to yourself become a life you can be proud of.', 'You don’t need to do everything perfectly. Just keep showing up.', 'Start with the next small thing.', 'Rest is part of a life you can sustain.', 'Today is enough to work with.'];
+                const last = Object.keys(S.log).filter(d => d < today && Object.keys(S.log[d]).length).sort().pop();
+                return `<h1>Good ${h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'}, Joy.</h1><p>${msg[dt(D).getDate() % 5]}</p>${inspire()}${last && last < add(today, -2) ? '<div class="card">You don’t need to make up for the days you missed. Just start with today.</div>' : ''}${dateBar()}
+<div class="row" style="margin-top:18px"><div class="ring" style="background:conic-gradient(var(--sage) ${s.p}%,var(--bg2) 0)"><b>${s.p}%</b></div><div class="grow"><h3>${s.f + s.m} of ${s.n} daily intentions</h3><div class="mut">${s.f} full, ${s.m} minimum, ${s.n - s.f - s.m} remaining<br>Journal ${x.j0 || x.note ? 'started' : 'not yet written'}</div></div></div>
+<h2>Today’s intentions</h2><div class="full">${field('day.p1', 'My main priority', x.p1)}${field('day.p2', 'Something to improve', x.p2)}${field('day.p3', 'One thing for myself', x.p3)}</div>
+${groups(S.habits.filter(h => !h.paused))}
+<h2>Wellness log</h2><div class="card grid">${field('day.steps', 'Steps (goal 8,000–10,000)', x.steps, 'number')}${field('day.protein', 'Protein g (goal ' + S.set.protein + ')', x.protein, 'number')}${field('day.read', 'Reading minutes', x.read, 'number')}${field('day.pages', 'Pages read', x.pages, 'number')}${field('day.bed', 'Bedtime', x.bed, 'time')}${field('day.wake', 'Wake-up', x.wake, 'time')}${field('day.quality', 'Sleep quality (1–5)', x.quality, 'number')}</div>
+<p>Sleep: ${sleep(x) ? sleep(x).toFixed(1) + ' hours' : 'not logged'}. Water: ${(x.water || 0) / 1000} of 2 L</p>${bar((x.water || 0) / 20)}<p class="row">${btn('water', '+250 ml', 250)}${btn('water', '+500 ml', 500)}${btn('water', '+1 L', 1000)}${btn('water', 'Undo 250 ml', -250)}</p>
+${area('day.gym', 'Workout: type, duration, exercises, how it felt', x.gym)}${area('day.drums', 'Drums: duration, what went well, struggles, next time', x.drums)}${area('day.book', 'Book, author, notes', x.book)}
+<div class="card">Before you finish today, take a moment to reflect. ${btn('go', 'Open journal', 'Journal')}</div>`
+            },
+            Habits() {
+                if (edit) { const h = S.habits.find(h => h.id == edit), p = 'h.'; return `${btn('back', 'Back to habits')}<h1 style="margin-top:14px">${esc(h.n)}</h1><div class="card"><h3>When I don’t feel like it</h3><p>${esc(h.why || 'Add your reason below, in your own words.')}</p><p>${esc(h.who)}</p><p><b>Smallest version:</b> ${esc(h.min || 'not set yet')}</p><p class="mut">Are you busy, tired, avoiding discomfort or low on motivation? Any answer is allowed. Pick the version that fits today.</p></div><div class="full">${field(p + 'n', 'Name', h.n)}<label>Category<select data-k="h.cat">${CATS.map((c, i) => `<option value="${i}" ${h.cat == i ? 'selected' : ''}>${c}</option>`).join('')}</select></label><label>Frequency<select data-k="h.type">${[['d', 'Daily or specific days'], ['w', 'Times per week'], ['m', 'Times per month']].map(o => `<option value="${o[0]}" ${h.type == o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label>${field(p + 'target', 'Weekly or monthly target', h.target, 'number')}${field(p + 'days', 'Specific days, e.g. Mon Wed Fri (blank means every day)', h.days)}${field(p + 'start', 'Start date', h.start, 'date')}${field(p + 'remind', 'Reminder time (shown in app only)', h.remind, 'time')}</div>${area(p + 'desc', 'Description', h.desc)}${area(p + 'why', 'Why am I building this habit?', h.why)}${area(p + 'who', 'Who am I becoming?', h.who)}${area(p + 'benefit', 'How will it improve my life long term?', h.benefit)}${area(p + 'neglect', 'What happens if I keep neglecting it?', h.neglect)}${area(p + 'min', 'Smallest version for a difficult day', h.min)}<p>Full completions so far: ${count(h.id, Object.keys(S.log))}. Minimum: ${Object.keys(S.log).filter(d => done(h.id, d) == 2).length}.</p><div class="row">${btn('pause', h.paused ? 'Resume habit' : 'Pause habit')}${btn('up', 'Move up')}${btn('del', sure == h.id ? 'Tap again to delete' : 'Delete habit')}</div>` }
+                return `<h1>My habits and why</h1><p>Open a habit to edit it or reread your reason.</p>${btn('new', 'Add habit')}` + CATS.map((c, i) => `<h2>${c}</h2>` + S.habits.filter(h => h.cat == i).map(h => `<div class="card row"><div class="grow">${esc(h.n)}<div class="mut">${h.paused ? 'Paused' : h.type == 'd' ? (esc(h.days) || 'Daily') : h.target + ' per ' + (h.type == 'w' ? 'week' : 'month')}</div></div>${btn('why', 'Open', h.id)}</div>`).join('')).join('')
+            },
+            Calendar() {
+                const f = D.slice(0, 8) + '01', n = range(f, 31).filter(d => d.slice(0, 7) == D.slice(0, 7)), tr = trips(D), g = gym(D), sc = score(D), tasks = list('task_').filter(t => t.due == D && !S.set['td_' + t.k.slice(5)]);
+                return `<h1>${dt(D).toLocaleDateString('en-IE', { month: 'long', year: 'numeric' })}</h1><p class="mut">${n.filter(d => score(d).p >= 80).length} consistent days · ${count('h0', n)} gym sessions · ${count('h12', n)} drum sessions</p><div class="row">${btn('month', 'Previous month', -1)}${btn('month', 'Next month', 1)}${btn('seltoday', 'Today')}</div><p></p><div class="cal big-cal">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(c => `<span class="mut">${c}</span>`).join('')}${'<span></span>'.repeat((dt(f).getDay() + 6) % 7)}${n.map(d => { const p = score(d).p, t = trips(d)[0], w = gym(d); return `<button data-a="sel" data-v="${d}" class="${t ? 'trip' : ''} ${d == D ? 'sel' : ''}" ${p && !t ? `style="background:color-mix(in srgb,var(--sage) ${p}%,var(--card))"` : ''} aria-label="${d}"><b>${+d.slice(8)}${d == today ? ' •' : ''}</b>${t ? `<small>✈️ ${esc(t.n)}</small>` : ''}${w && w != 'Rest' ? `<small>${done('h0', d) ? '✅' : '🏋️'} ${w}</small>` : ''}${p ? `<small>${p}%</small>` : ''}${day(d).j0 || day(d).note ? '<small>📖</small>' : ''}</button>` }).join('')}</div>
 <p class="mut">✈️ trip · 🏋️ planned session · ✅ gym done · % habits done · 📖 journal</p>
-${win(dt(D).toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'}),'mint',`${tr.map(t=>`<p>✈️ <b>${esc(t.n)}</b>, ${dt(t.date).toLocaleDateString('en-IE',{day:'numeric',month:'short'})} to ${dt(t.to).toLocaleDateString('en-IE',{day:'numeric',month:'short'})}</p>`).join('')}<p>Habits: ${sc.f} full, ${sc.m} minimum of ${sc.n}</p>${tasks.map(t=>`<p>💼 Due: ${esc(t.n)}</p>`).join('')}<label>Gym on this day<select data-k="set.gx_${D}">${opts(g)}</select></label><p class="row">${btn('gymdone',done('h0',D)?'Gym done ✓':'Mark gym done','',done('h0',D))}${btn('open','Open in My Day',D)}</p>`)}<p></p>
-${list('trip_').filter(t=>endOf(t)>=today).map(t=>`<p>✈️ ${esc(t.n)}: ${t.date>today?until(t.date)+' days until departure':'you’re away now'}</p>`).join('')}
-${win('My weekly gym split','peach',['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map((l,i)=>`<label>${l}<select data-k="set.split_${i}">${opts(S.set['split_'+i]??SPLIT[i])}</select></label>`).join(''))}`},
-Journal(){const x=day(),hits=Object.entries(S.day).filter(([d,e])=>q&&JSON.stringify(e).toLowerCase().includes(q.toLowerCase()));
-return`<h1>Daily journal</h1>${dateBar()}${['What am I grateful for today?','What were my wins today?','What went well today?','How am I feeling today?','What didn’t go well today?','What did I learn today?'].map((l,i)=>area('day.j'+i,l,x['j'+i])).join('')}${area('day.note','A note to myself',x.note)}<div class="full">${field('day.tags','Tags',x.tags)}${field('q','Search past entries (press Enter)',q,'search')}</div>${hits.map(h=>btn('open2',h[0],h[0])).join(' ')}<p class="mut">Saves as you type.</p>`},
-Week(){const w=range(mon(D),7),x=wkd(),avg=k=>{const v=w.map(d=>k(day(d))).filter(Boolean);return v.length?v.reduce((a,b)=>a+ +b,0)/v.length:0};
-return`<h1>Week of ${dt(mon(D)).toLocaleDateString('en-IE',{day:'numeric',month:'long'})}</h1>${dateBar()}<div class="card">${S.habits.filter(h=>!h.paused&&h.type!='m').map(h=>{const t=h.type=='w'?h.target:w.filter(d=>due(d).includes(h)).length,c=count(h.id,w),m=w.filter(d=>done(h.id,d)==2).length;return`<p>${esc(h.n)}: ${c} of ${t}${m?', plus '+m+' minimum':''}</p>${bar(c/t*100)}`}).join('')}<p>Average steps ${Math.round(avg(e=>e.steps))}. Average sleep ${avg(sleep).toFixed(1)} h.</p></div><h2>Reflection</h2>${['What went well this week?','What am I proud of?','What did I struggle with?','Which habits were difficult?','What did I learn?','What can I improve?','One priority for next week'].map((l,i)=>area('wk.q'+i,l,x['q'+i])).join('')}<h2>Lessons from this week</h2>${['About myself','A mistake I made','What I want to do differently','A lesson to remember'].map((l,i)=>area('wk.l'+i,l,x['l'+i])).join('')}`},
-Money(){const m=D.slice(0,7),x=S.mo[m]||{},w=mon(D),wx=S.wk[w]||{},bm=S.mo[w.slice(0,7)]||{},tabs=`<p class="row">${[['month','Month'],['week','Weekly check-in'],['save','Savings goals']].map(t=>btn('mt',t[1],t[0],mt==t[0])).join('')}</p>`;
-if(mt=='save')return`<h1>Savings goals</h1>${tabs}${list('sav_').map(g=>{const id=g.k.slice(4),dep=Object.keys(S.set).filter(k=>k.startsWith('sd_'+id+'_')),got=g.have+dep.reduce((a,k)=>a+S.set[k].a,0),per=g.f=='w'?7:30.44,left=g.due>today?Math.floor(until(g.due)/per):0,exp=got+left*g.amt,need=left?Math.max(0,g.target-got)/left:0,u=g.f=='w'?'week':'month';
-return win('🐷 '+esc(g.n),'mint',`<div class="big">${eur(got)}</div><p>of ${eur(g.target)}</p>${bar(got/g.target*100)}<p>Deadline ${dt(g.due).toLocaleDateString('en-IE',{day:'numeric',month:'short',year:'numeric'})}. Saving ${eur(g.amt)} every ${u} from here gives about <b>${eur(exp)}</b> (${left} more).</p><p>${got>=g.target?'Goal reached. Well done!':exp>=g.target?'You’re on track.':left?'To reach it, save about '+eur(need)+' a '+u+'.':'No full '+u+' left. You could move the deadline.'}</p><div class="row"><input id="d${id}" type="number" min="0" step="0.01" value="${g.amt}" aria-label="Amount saved">${btn('dep','Add savings',id)}</div>${dep.sort().reverse().slice(0,5).map(k=>`<div class="row"><span class="grow">${S.set[k].d}: ${eur(S.set[k].a)}</span>${rm(k)}</div>`).join('')}<p>${rm(g.k)}</p>`)+'<p></p>'}).join('')}${win('New savings goal','peach',`<div class="full"><label>Saving for<input id="sn"></label><label>Target €<input id="st" type="number" min="1"></label><label>Already saved €<input id="sh" type="number" min="0"></label><label>Amount each time €<input id="sa" type="number" min="1"></label><label>How often<select id="sf"><option value="w">Weekly</option><option value="m">Monthly</option></select></label><label>Deadline<input id="sd" type="date" min="${today}"></label></div>${btn('sav','Add goal')}<p id="msg" role="status"></p>`)}`;
-if(mt=='week'){const l=spent(wx),tot=sum(l),imp=sum(l.filter(e=>e.imp)),bud=+bm.budget||0,cats={};l.forEach(e=>cats[e.cat]=(cats[e.cat]||0)+e.a);
-return`<h1>Weekly check-in</h1>${tabs}${dateBar()}<p>Week of ${dt(w).toLocaleDateString('en-IE',{day:'numeric',month:'long'})}</p>${win('Add spending','peach',`<div class="full"><label>Amount €<input id="ea" type="number" min="0" step="0.01"></label><label>Category<select id="ec">${['Groceries','Eating out','Transport','Shopping','Health','Fun','Other'].map(c=>`<option>${c}</option>`).join('')}</select></label><label>What was it?<input id="en"></label><label>Date<input id="ed" type="date" value="${D}"></label><label>Impulse buy?<select id="ei"><option value="">No</option><option value="1">Yes</option></select></label></div>${btn('spend','Add')}<p id="msg" role="status"></p>`)}<p></p>${win('Where my money went','lilac',`<div class="big">${eur(tot)}</div><p>${!bud?'Set a weekly budget on the Month tab.':tot>bud?'Over budget by '+eur(tot-bud):eur(bud-tot)+' left of '+eur(bud)}</p>${bud?bar(tot/bud*100):''}<p>Impulse spending: ${eur(imp)}</p>${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,a])=>`<p>${c}: ${eur(a)}</p>${bar(a/tot*100)}`).join('')}${l.map(e=>`<div class="row"><span class="grow">${e.d.slice(5)} ${esc(e.n||e.cat)}, ${eur(e.a)}${e.imp?' ⚡':''}</span>${btn('unspend','Remove',e.k)}</div>`).join('')}`)}<h2>Financial check-in</h2>${['Where did my money go?','Did I go over budget, and why?','Did I spend impulsively? What set it off?','How can I budget better next week?'].map((q,i)=>area('wk.c'+i,q,wx['c'+i])).join('')}`}
-const bills=Object.keys(x).filter(k=>k.startsWith('b_')).map(k=>({...x[k],k})),out=sum(bills),sp=sum(Object.values(S.wk).flatMap(spent).filter(e=>e.d.startsWith(m))),inc=+x.salary||0;
-return`<h1>${dt(m+'-01').toLocaleDateString('en-IE',{month:'long',year:'numeric'})}</h1>${tabs}<div class="row">${btn('month','Previous month',-1)}${btn('month','Next month',1)}${btn('copym','Copy last month')}</div>${win('My month','mint',`<div class="full">${field('mo.salary','Salary this month €',x.salary,'number')}${field('mo.budget','Weekly budget €',x.budget,'number')}</div>`)}<p></p>${win('Bills this month','pink',`${bills.map(b=>`<div class="row"><span class="grow">${esc(b.n)}, ${eur(b.a)}</span>${btn('unbill','Remove',b.k)}</div>`).join('')}<div class="full"><label>Bill<input id="bn"></label><label>Amount €<input id="ba" type="number" min="0" step="0.01"></label></div>${btn('bill','Add bill')}<p id="msg" role="status"></p>`)}<p></p>${win('Summary','lilac',`<p>Salary ${eur(inc)}<br>Bills ${eur(out)}<br>Logged spending ${eur(sp)}</p><div class="big">${eur(inc-out-sp)}</div><p>left this month</p>${btn('go','Update summary','Money')}`)}`},
-Timer(){const t=S.timer,w=mon(today),sum=f=>S.focus.filter(f).reduce((a,b)=>a+b.min,0);
-return`<h1>Focus</h1><label>I’m focusing on<select data-k="set.on">${['Reading','Bible study','Drums','Work','Learning','Journaling','Other'].map(o=>`<option ${S.set.on==o?'selected':''}>${o}</option>`).join('')}</select></label><div class="ring" id="clock"><b></b></div><div class="row">${[10,15,20,25,30,45,60].map(n=>btn('len',n+' min',n,(S.set.len||25)==n)).join('')}<input type="number" min="1" max="180" data-k="set.len" value="${S.set.len||25}" aria-label="Custom minutes" style="width:90px"></div><p class="row">${btn('start',!t?'Start':t.end?'Pause':'Resume','',1)}${btn('reset','Reset')}</p><p>Today ${sum(f=>f.d==today)} min. This week ${sum(f=>f.d>=w)} min.</p>`},
-Progress(){const y=D.slice(0,4),all=range(y+'-01-01',dt(y+'-12-31')-dt(y+'-01-01')>364.5*864e5?366:365),used=all.filter(d=>Object.keys(S.log[d]||{}).length),sum=a=>a.reduce((x,y)=>x+y,0);
-return`<h1>My progress, ${y}</h1><p>${used.length} days with something done. ${count('h0',all)} gym sessions, ${count('h12',all)} drum sessions, ${sum(all.map(d=>+day(d).read||0))} reading minutes, ${sum(S.focus.filter(f=>f.d.startsWith(y)).map(f=>f.min))} focus minutes, ${all.filter(d=>day(d).j0||day(d).note).length} journal entries, ${Object.keys(S.wk).filter(d=>d.startsWith(y)&&S.wk[d].q0).length} weekly reviews.</p><div class="heat">${'<b></b>'.repeat((dt(all[0]).getDay()+6)%7)}${all.map(d=>`<i title="${d}" style="${score(d).p?'background:var(--sage);opacity:'+(.3+score(d).p/140):''}"></i>`).join('')}</div><h2>Month by month</h2>${Array.from({length:12},(_,i)=>{const k=y+'-'+String(i+1).padStart(2,'0'),a=used.filter(d=>d.startsWith(k)),p=a.length?Math.round(sum(a.map(d=>score(d).p))/a.length):0;return`<p>${dt(k+'-01').toLocaleDateString('en-IE',{month:'long'})}: ${a.length?p+'% on active days, '+a.length+' days':'no entries'}</p>${bar(p)}`}).join('')}<h2>This month’s reflection</h2>${area('mo.r','What should I maintain, adjust or introduce?',(S.mo[D.slice(0,7)]||{}).r)}`},
-Settings(){return`<h1>Settings</h1>${btn('theme',S.set.theme=='dark'?'Use light mode':'Use dark mode')}${field('set.protein','Daily protein target (g)',S.set.protein,'number')}<h2>Back up your data</h2><p>Your data syncs across devices where you’re signed in to the same Claude account. A backup copy is still worth keeping.</p><textarea id="bk" readonly>${esc(JSON.stringify(S))}</textarea>${btn('copy','Copy backup')}<h2>Restore</h2><textarea id="rs" placeholder="Paste a backup here"></textarea>${btn('restore',sure=='r'?'Tap again to replace everything':'Restore backup')}<p id="msg" role="status"></p>`}
-};
-const VERSES=[
-['Philippians 4:13','I can do all things through Christ, who strengthens me.','Paul wrote this about being content in plenty and in need. It is about strength to endure, more than winning at everything.','Ask for strength for the one thing that feels heavy today.'],
-['Proverbs 3:5–6','Trust in the LORD with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.','An invitation to rely on God’s guidance, not only your own reading of things.','Pause and pray before your main decision.'],
-['Psalm 118:24','This is the day that the LORD has made. We will rejoice and be glad in it!','Today is received as a gift, whatever it holds.','Name one good thing before you start.'],
-['Matthew 11:28','Come to me, all you who labour and are heavily burdened, and I will give you rest.','Jesus offers rest to people who are worn out. You don’t have to earn it.','Take a quiet break without guilt.'],
-['Galatians 6:9','Let’s not be weary in doing good, for we will reap in due season, if we don’t give up.','Good work often bears fruit slowly.','Do the smallest version of a habit and count it.'],
-['Joshua 1:9','Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for the LORD your God is with you wherever you go.','Spoken to Joshua as he took on a daunting role. Courage rests on God’s presence.','Take one step you have been putting off.'],
-['Psalm 46:10','Be still, and know that I am God.','Set within a psalm about turmoil, it calls for stopping and remembering who is in control.','Sit in silence for two minutes.'],
-['Matthew 6:34','Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient.','Jesus encourages attention to today rather than borrowed worry.','Write tomorrow’s concern down, then return to today.'],
-['Colossians 3:23','And whatever you do, work heartily, as for the Lord, and not for men,','Ordinary tasks can be done with care, as something offered to God.','Give one routine task your full attention.'],
-['Isaiah 40:31','But those who wait for the LORD will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint.','Strength is renewed by hopeful waiting on God.','When your energy dips, slow down and begin again.'],
-['Proverbs 16:3','Commit your deeds to the LORD, and your plans shall succeed.','A proverb about entrusting your work to God. It is wisdom for life, not a promise that every plan goes your way.','Offer up your three intentions.'],
-['1 Peter 5:7','Casting all your worries on him, because he cares for you.','You can hand your worries to God because you matter to him.','Name one worry in prayer or in your journal.'],
-['Psalm 119:105','Your word is a lamp to my feet, and a light for my path.','Scripture gives enough light for the next step.','Carry one line of today’s reading with you.'],
-['2 Timothy 1:7','For God didn’t give us a spirit of fear, but of power, love, and self-control.','Fear need not lead. God gives courage, care and a steady mind.','Choose one disciplined act, done kindly.']];
-const AFF=['I keep small promises to myself.','I can begin again at any moment.','I am allowed to grow at a gentle pace.','I care for my body because it carries my life.','Showing up imperfectly still counts.','I choose what matters over what is loud.','I am learning, and that is enough for today.','Rest is part of my discipline.','I can do hard things one step at a time.','I spend my time and money with intention.','My worth is bigger than my checklist.','I practise patiently and enjoy the sound of progress.','I meet today with courage and calm.','I am building a life I can be proud of.','I speak to myself with kindness.'];
-function inspire(){const n=Math.round(dt(D)/864e5),v=VERSES[n%VERSES.length];return`<section class="card verse"><h3>Verse of the day</h3><blockquote>${v[1]}</blockquote><p class="mut">${v[0]}, World English Bible</p><p><a style="color:inherit" target="_blank" rel="noopener" href="https://www.biblegateway.com/passage/?version=NLT&search=${encodeURIComponent(v[0].replace('–','-'))}">Read this verse in the NLT</a></p><div><p><b>What it means.</b> ${v[2]}</p><p><b>For your day.</b> ${v[3]}</p></div></section><div class="affirm"><div class="mut">Today’s affirmation</div>${AFF[n%AFF.length]}</div>`}
+${win(dt(D).toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long' }), 'mint', `${tr.map(t => `<p>✈️ <b>${esc(t.n)}</b>, ${dt(t.date).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' })} to ${dt(t.to).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' })}</p>`).join('')}<p>Habits: ${sc.f} full, ${sc.m} minimum of ${sc.n}</p>${tasks.map(t => `<p>💼 Due: ${esc(t.n)}</p>`).join('')}<label>Gym on this day<select data-k="set.gx_${D}">${opts(g)}</select></label><p class="row">${btn('gymdone', done('h0', D) ? 'Gym done ✓' : 'Mark gym done', '', done('h0', D))}${btn('open', 'Open in My Day', D)}</p>`)}<p></p>
+${list('trip_').filter(t => endOf(t) >= today).map(t => `<p>✈️ ${esc(t.n)}: ${t.date > today ? until(t.date) + ' days until departure' : 'you’re away now'}</p>`).join('')}
+${win('My weekly gym split', 'peach', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((l, i) => `<label>${l}<select data-k="set.split_${i}">${opts(S.set['split_' + i] ?? SPLIT[i])}</select></label>`).join(''))}`
+            },
+            Journal() {
+                if (jtab != 'day') return letters(); const x = day(), hits = Object.entries(S.day).filter(([d, e]) => q && JSON.stringify(e).toLowerCase().includes(q.toLowerCase()));
+                return `<h1>Daily journal</h1>${jtabs()}${dateBar()}${['What am I grateful for today?', 'What were my wins today?', 'What went well today?', 'How am I feeling today?', 'What didn’t go well today?', 'What did I learn today?'].map((l, i) => area('day.j' + i, l, x['j' + i])).join('')}${area('day.note', 'A note to myself', x.note)}<div class="full">${field('day.tags', 'Tags', x.tags)}${field('q', 'Search past entries (press Enter)', q, 'search')}</div>${hits.map(h => btn('open2', h[0], h[0])).join(' ')}<p class="mut">Saves as you type.</p>`
+            },
+            Week() {
+                const w = range(mon(D), 7), x = wkd(), avg = k => { const v = w.map(d => k(day(d))).filter(Boolean); return v.length ? v.reduce((a, b) => a + +b, 0) / v.length : 0 };
+                return `<h1>Week of ${dt(mon(D)).toLocaleDateString('en-IE', { day: 'numeric', month: 'long' })}</h1>${dateBar()}<div class="card">${S.habits.filter(h => !h.paused && h.type != 'm').map(h => { const t = h.type == 'w' ? h.target : w.filter(d => due(d).includes(h)).length, c = count(h.id, w), m = w.filter(d => done(h.id, d) == 2).length; return `<p>${esc(h.n)}: ${c} of ${t}${m ? ', plus ' + m + ' minimum' : ''}</p>${bar(c / t * 100)}` }).join('')}<p>Average steps ${Math.round(avg(e => e.steps))}. Average sleep ${avg(sleep).toFixed(1)} h.</p></div><h2>Reflection</h2>${['What went well this week?', 'What am I proud of?', 'What did I struggle with?', 'Which habits were difficult?', 'What did I learn?', 'What can I improve?', 'One priority for next week'].map((l, i) => area('wk.q' + i, l, x['q' + i])).join('')}<h2>Lessons from this week</h2>${['About myself', 'A mistake I made', 'What I want to do differently', 'A lesson to remember'].map((l, i) => area('wk.l' + i, l, x['l' + i])).join('')}`
+            },
+            Money() {
+                const m = D.slice(0, 7), x = S.mo[m] || {}, w = mon(D), wx = S.wk[w] || {}, bm = S.mo[w.slice(0, 7)] || {}, tabs = `<p class="row">${[['month', 'Month'], ['week', 'Weekly check-in'], ['save', 'Savings goals']].map(t => btn('mt', t[1], t[0], mt == t[0])).join('')}</p>`;
+                if (mt == 'save') return `<h1>Savings goals</h1>${tabs}${list('sav_').map(g => {
+                    const id = g.k.slice(4), dep = Object.keys(S.set).filter(k => k.startsWith('sd_' + id + '_')), got = g.have + dep.reduce((a, k) => a + S.set[k].a, 0), per = g.f == 'w' ? 7 : 30.44, left = g.due > today ? Math.floor(until(g.due) / per) : 0, exp = got + left * g.amt, need = left ? Math.max(0, g.target - got) / left : 0, u = g.f == 'w' ? 'week' : 'month';
+                    return win('🐷 ' + esc(g.n), 'mint', `<div class="big">${eur(got)}</div><p>of ${eur(g.target)}</p>${bar(got / g.target * 100)}<p>Deadline ${dt(g.due).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' })}. Saving ${eur(g.amt)} every ${u} from here gives about <b>${eur(exp)}</b> (${left} more).</p><p>${got >= g.target ? 'Goal reached. Well done!' : exp >= g.target ? 'You’re on track.' : left ? 'To reach it, save about ' + eur(need) + ' a ' + u + '.' : 'No full ' + u + ' left. You could move the deadline.'}</p><div class="row"><input id="d${id}" type="number" min="0" step="0.01" value="${g.amt}" aria-label="Amount saved">${btn('dep', 'Add savings', id)}</div>${dep.sort().reverse().slice(0, 5).map(k => `<div class="row"><span class="grow">${S.set[k].d}: ${eur(S.set[k].a)}</span>${rm(k)}</div>`).join('')}<p>${rm(g.k)}</p>`) + '<p></p>'
+                }).join('')}${win('New savings goal', 'peach', `<div class="full"><label>Saving for<input id="sn"></label><label>Target €<input id="st" type="number" min="1"></label><label>Already saved €<input id="sh" type="number" min="0"></label><label>Amount each time €<input id="sa" type="number" min="1"></label><label>How often<select id="sf"><option value="w">Weekly</option><option value="m">Monthly</option></select></label><label>Deadline<input id="sd" type="date" min="${today}"></label></div>${btn('sav', 'Add goal')}<p id="msg" role="status"></p>`)}`;
+                if (mt == 'week') {
+                    const l = spent(wx), tot = sum(l), imp = sum(l.filter(e => e.imp)), bud = +bm.budget || 0, cats = {}; l.forEach(e => cats[e.cat] = (cats[e.cat] || 0) + e.a);
+                    return `<h1>Weekly check-in</h1>${tabs}${dateBar()}<p>Week of ${dt(w).toLocaleDateString('en-IE', { day: 'numeric', month: 'long' })}</p>${win('Add spending', 'peach', `<div class="full"><label>Amount €<input id="ea" type="number" min="0" step="0.01"></label><label>Category<select id="ec">${['Groceries', 'Eating out', 'Transport', 'Shopping', 'Health', 'Fun', 'Other'].map(c => `<option>${c}</option>`).join('')}</select></label><label>What was it?<input id="en"></label><label>Date<input id="ed" type="date" value="${D}"></label><label>Impulse buy?<select id="ei"><option value="">No</option><option value="1">Yes</option></select></label></div>${btn('spend', 'Add')}<p id="msg" role="status"></p>`)}<p></p>${win('Where my money went', 'lilac', `<div class="big">${eur(tot)}</div><p>${!bud ? 'Set a weekly budget on the Month tab.' : tot > bud ? 'Over budget by ' + eur(tot - bud) : eur(bud - tot) + ' left of ' + eur(bud)}</p>${bud ? bar(tot / bud * 100) : ''}<p>Impulse spending: ${eur(imp)}</p>${Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, a]) => `<p>${c}: ${eur(a)}</p>${bar(a / tot * 100)}`).join('')}${l.map(e => `<div class="row"><span class="grow">${e.d.slice(5)} ${esc(e.n || e.cat)}, ${eur(e.a)}${e.imp ? ' ⚡' : ''}</span>${btn('unspend', 'Remove', e.k)}</div>`).join('')}`)}<h2>Financial check-in</h2>${['Where did my money go?', 'Did I go over budget, and why?', 'Did I spend impulsively? What set it off?', 'How can I budget better next week?'].map((q, i) => area('wk.c' + i, q, wx['c' + i])).join('')}`
+                }
+                const bills = Object.keys(x).filter(k => k.startsWith('b_')).map(k => ({ ...x[k], k })), out = sum(bills), sp = sum(Object.values(S.wk).flatMap(spent).filter(e => e.d.startsWith(m))), inc = +x.salary || 0;
+                return `<h1>${dt(m + '-01').toLocaleDateString('en-IE', { month: 'long', year: 'numeric' })}</h1>${tabs}<div class="row">${btn('month', 'Previous month', -1)}${btn('month', 'Next month', 1)}${btn('copym', 'Copy last month')}</div>${win('My month', 'mint', `<div class="full">${field('mo.salary', 'Salary this month €', x.salary, 'number')}${field('mo.budget', 'Weekly budget €', x.budget, 'number')}</div>`)}<p></p>${win('Bills this month', 'pink', `${bills.map(b => `<div class="row"><span class="grow">${esc(b.n)}, ${eur(b.a)}</span>${btn('unbill', 'Remove', b.k)}</div>`).join('')}<div class="full"><label>Bill<input id="bn"></label><label>Amount €<input id="ba" type="number" min="0" step="0.01"></label></div>${btn('bill', 'Add bill')}<p id="msg" role="status"></p>`)}<p></p>${win('Summary', 'lilac', `<p>Salary ${eur(inc)}<br>Bills ${eur(out)}<br>Logged spending ${eur(sp)}</p><div class="big">${eur(inc - out - sp)}</div><p>left this month</p>${btn('go', 'Update summary', 'Money')}`)}`
+            },
+            Timer() {
+                const t = S.timer, w = mon(today), sum = f => S.focus.filter(f).reduce((a, b) => a + b.min, 0);
+                return `<h1>Focus</h1><label>I’m focusing on<select data-k="set.on">${['Reading', 'Bible study', 'Drums', 'Work', 'Learning', 'Journaling', 'Other'].map(o => `<option ${S.set.on == o ? 'selected' : ''}>${o}</option>`).join('')}</select></label><div class="ring" id="clock"><b></b></div><div class="row">${[10, 15, 20, 25, 30, 45, 60].map(n => btn('len', n + ' min', n, (S.set.len || 25) == n)).join('')}<input type="number" min="1" max="180" data-k="set.len" value="${S.set.len || 25}" aria-label="Custom minutes" style="width:90px"></div><p class="row">${btn('start', !t ? 'Start' : t.end ? 'Pause' : 'Resume', '', 1)}${btn('reset', 'Reset')}</p><p>Today ${sum(f => f.d == today)} min. This week ${sum(f => f.d >= w)} min.</p>`
+            },
+            Progress() {
+                const y = D.slice(0, 4), all = range(y + '-01-01', dt(y + '-12-31') - dt(y + '-01-01') > 364.5 * 864e5 ? 366 : 365), used = all.filter(d => Object.keys(S.log[d] || {}).length), sum = a => a.reduce((x, y) => x + y, 0);
+                return `<h1>My progress, ${y}</h1><p>${used.length} days with something done. ${count('h0', all)} gym sessions, ${count('h12', all)} drum sessions, ${sum(all.map(d => +day(d).read || 0))} reading minutes, ${sum(S.focus.filter(f => f.d.startsWith(y)).map(f => f.min))} focus minutes, ${all.filter(d => day(d).j0 || day(d).note).length} journal entries, ${Object.keys(S.wk).filter(d => d.startsWith(y) && S.wk[d].q0).length} weekly reviews.</p><div class="heat">${'<b></b>'.repeat((dt(all[0]).getDay() + 6) % 7)}${all.map(d => `<i title="${d}" style="${score(d).p ? 'background:var(--sage);opacity:' + (.3 + score(d).p / 140) : ''}"></i>`).join('')}</div><h2>Month by month</h2>${Array.from({ length: 12 }, (_, i) => { const k = y + '-' + String(i + 1).padStart(2, '0'), a = used.filter(d => d.startsWith(k)), p = a.length ? Math.round(sum(a.map(d => score(d).p)) / a.length) : 0; return `<p>${dt(k + '-01').toLocaleDateString('en-IE', { month: 'long' })}: ${a.length ? p + '% on active days, ' + a.length + ' days' : 'no entries'}</p>${bar(p)}` }).join('')}<h2>This month’s reflection</h2>${area('mo.r', 'What should I maintain, adjust or introduce?', (S.mo[D.slice(0, 7)] || {}).r)}`
+            },
+            Settings() { return `<h1>Settings</h1>${btn('theme', S.set.theme == 'dark' ? 'Use light mode' : 'Use dark mode')}${field('set.protein', 'Daily protein target (g)', S.set.protein, 'number')}<h2>Back up your data</h2><p>Your data syncs across devices where you’re signed in to the same Claude account. A backup copy is still worth keeping.</p><textarea id="bk" readonly>${esc(JSON.stringify(S))}</textarea>${btn('copy', 'Copy backup')}<h2>Restore</h2><textarea id="rs" placeholder="Paste a backup here"></textarea>${btn('restore', sure == 'r' ? 'Tap again to replace everything' : 'Restore backup')}<p id="msg" role="status"></p>` }
+        };
+        const VERSES = [
+            ['Philippians 4:13', 'I can do all things through Christ, who strengthens me.', 'Paul wrote this about being content in plenty and in need. It is about strength to endure, more than winning at everything.', 'Ask for strength for the one thing that feels heavy today.'],
+            ['Proverbs 3:5–6', 'Trust in the LORD with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.', 'An invitation to rely on God’s guidance, not only your own reading of things.', 'Pause and pray before your main decision.'],
+            ['Psalm 118:24', 'This is the day that the LORD has made. We will rejoice and be glad in it!', 'Today is received as a gift, whatever it holds.', 'Name one good thing before you start.'],
+            ['Matthew 11:28', 'Come to me, all you who labour and are heavily burdened, and I will give you rest.', 'Jesus offers rest to people who are worn out. You don’t have to earn it.', 'Take a quiet break without guilt.'],
+            ['Galatians 6:9', 'Let’s not be weary in doing good, for we will reap in due season, if we don’t give up.', 'Good work often bears fruit slowly.', 'Do the smallest version of a habit and count it.'],
+            ['Joshua 1:9', 'Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for the LORD your God is with you wherever you go.', 'Spoken to Joshua as he took on a daunting role. Courage rests on God’s presence.', 'Take one step you have been putting off.'],
+            ['Psalm 46:10', 'Be still, and know that I am God.', 'Set within a psalm about turmoil, it calls for stopping and remembering who is in control.', 'Sit in silence for two minutes.'],
+            ['Matthew 6:34', 'Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient.', 'Jesus encourages attention to today rather than borrowed worry.', 'Write tomorrow’s concern down, then return to today.'],
+            ['Colossians 3:23', 'And whatever you do, work heartily, as for the Lord, and not for men,', 'Ordinary tasks can be done with care, as something offered to God.', 'Give one routine task your full attention.'],
+            ['Isaiah 40:31', 'But those who wait for the LORD will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint.', 'Strength is renewed by hopeful waiting on God.', 'When your energy dips, slow down and begin again.'],
+            ['Proverbs 16:3', 'Commit your deeds to the LORD, and your plans shall succeed.', 'A proverb about entrusting your work to God. It is wisdom for life, not a promise that every plan goes your way.', 'Offer up your three intentions.'],
+            ['1 Peter 5:7', 'Casting all your worries on him, because he cares for you.', 'You can hand your worries to God because you matter to him.', 'Name one worry in prayer or in your journal.'],
+            ['Psalm 119:105', 'Your word is a lamp to my feet, and a light for my path.', 'Scripture gives enough light for the next step.', 'Carry one line of today’s reading with you.'],
+            ['2 Timothy 1:7', 'For God didn’t give us a spirit of fear, but of power, love, and self-control.', 'Fear need not lead. God gives courage, care and a steady mind.', 'Choose one disciplined act, done kindly.']];
+        const AFF = ['I keep small promises to myself.', 'I can begin again at any moment.', 'I am allowed to grow at a gentle pace.', 'I care for my body because it carries my life.', 'Showing up imperfectly still counts.', 'I choose what matters over what is loud.', 'I am learning, and that is enough for today.', 'Rest is part of my discipline.', 'I can do hard things one step at a time.', 'I spend my time and money with intention.', 'My worth is bigger than my checklist.', 'I practise patiently and enjoy the sound of progress.', 'I meet today with courage and calm.', 'I am building a life I can be proud of.', 'I speak to myself with kindness.'];
+        function inspire() { const n = Math.round(dt(D) / 864e5), v = VERSES[n % VERSES.length]; return `<section class="card verse"><h3>Verse of the day</h3><blockquote>${v[1]}</blockquote><p class="mut">${v[0]}, World English Bible</p><p><a style="color:inherit" target="_blank" rel="noopener" href="https://www.biblegateway.com/passage/?version=NLT&search=${encodeURIComponent(v[0].replace('–', '-'))}">Read this verse in the NLT</a></p><div><p><b>What it means.</b> ${v[2]}</p><p><b>For your day.</b> ${v[3]}</p></div></section><div class="affirm"><div class="mut">Today’s affirmation</div>${AFF[n % AFF.length]}</div>` }
 
-// sync: one private document per week, month and habit; merged field by field
-let base,col,busy=false,timer,ready=false,stale=false,status='Saved on this device';
-const J=o=>JSON.stringify(o,(k,v)=>v&&v.constructor==Object?Object.fromEntries(Object.entries(v).sort()):v);
-function pack(T){const P={},put=(id,k,v)=>{if(v!==undefined)(P[id]=P[id]||{})[k]=v};
-for(const d in T.day)for(const k in T.day[d])put('w_'+mon(d),d+'|'+k,T.day[d][k]);
-for(const d in T.log)for(const k in T.log[d])put('w_'+mon(d),d+'|L:'+k,T.log[d][k]);
-for(const f of T.focus)put('w_'+mon(f.d),f.d+'|F:'+(f.id||f.min+f.on),f);
-for(const w in T.wk)for(const k in T.wk[w])put('w_'+w,'wk|'+k,T.wk[w][k]);
-for(const m in T.mo)P['m_'+m]={...T.mo[m]};
-T.habits.forEach((h,i)=>P['h_'+h.id]={...h,o:i});P.set={...T.set};P.t={v:T.timer};return P}
-function current(){const P=pack(S);for(const id in base)if(!P[id])P[id]=id[0]=='h'?{deleted:1}:{};return P}
-function apply(id,o){const k=id.slice(2);
-if(id=='set')S.set={...o};else if(id=='t')S.timer=o.v||null;else if(id[0]=='m')S.mo[k]={...o};
-else if(id[0]=='h'){const i=S.habits.findIndex(h=>h.id==k);if(o.deleted){if(i>=0)S.habits.splice(i,1)}else if(i>=0)S.habits[i]={...o,id:k};else S.habits.push({...o,id:k});S.habits.sort((a,b)=>(a.o??99)-(b.o??99))}
-else{const ds=range(k,7);ds.forEach(d=>{delete S.day[d];delete S.log[d]});delete S.wk[k];S.focus=S.focus.filter(f=>!ds.includes(f.d));
-for(const key in o){const[d,f]=key.split('|'),v=o[key];if(d=='wk')(S.wk[k]=S.wk[k]||{})[f]=v;else if(f.startsWith('L:'))(S.log[d]=S.log[d]||{})[f.slice(2)]=v;else if(f.startsWith('F:'))S.focus.push(v);else(S.day[d]=S.day[d]||{})[f]=v}}}
-const keep=()=>{try{localStorage.setItem(KEY,J(S));localStorage.setItem(KEY+'base',J(base))}catch(e){}};
-function say(t){status=t;const e=$('#sync');if(e)e.textContent=t}
-function later(){if(!col)return;say('Saving…');clearTimeout(timer);timer=setTimeout(flush,700)}
-async function flush(){if(!ready||busy)return;busy=true;try{const P=current();for(const id in P)if(J(P[id])!=J(base[id])){const o=JSON.parse(J(P[id]));await col.doc(id).set(o);base[id]=o}keep();say('Synced across devices')}catch(e){say('Not synced yet, saved on this device');timer=setTimeout(flush,15000)}busy=false}
-function receive(snap){if(snap.metadata&&snap.metadata.fromCache)return;const P=current();let changed=false;
-for(const doc of snap.docs){const id=doc.id,r=JSON.parse(J(doc.data())),l=P[id]||{},b=base[id]||{},m={...r};
-for(const k of new Set([...Object.keys(l),...Object.keys(b)]))if(J(l[k])!=J(b[k])){if(k in l)m[k]=l[k];else delete m[k]}
-base[id]=r;if(J(m)!=J(l)){apply(id,m);changed=true}}
-ready=true;keep();if(changed){if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))stale=true;else render()}later()}
-async function connect(){try{base=JSON.parse(localStorage.getItem(KEY+'base'))}catch(e){}
-base=base||pack({habits:seed.map(h=>({...h})),day:{},log:{},wk:{},mo:{},focus:[],set:{theme:'light',protein:100},timer:null});
-if(seed[0]&&!base.h_h0)base=pack({habits:seed,day:{},log:{},wk:{},mo:{},focus:[],set:{theme:'light',protein:100},timer:null});
-try{const db=await window.claude?.use('db'),user=await window.claude?.use('user');if(!db||!user)return say('Sync unavailable here, saved on this device');
-say('Connecting…');col=db.collection('data/users/'+await user.id());col.onSnapshot(receive,()=>say('Sync interrupted. Reload to reconnect'))}catch(e){say('Sync unavailable here, saved on this device')}}
-document.addEventListener('focusout',()=>setTimeout(()=>{if(stale&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){stale=false;render()}},200));
+        // sync: one private document per week, month and habit; merged field by field
+        let base, col, busy = false, timer, ready = false, stale = false, status = 'Saved on this device';
+        const J = o => JSON.stringify(o, (k, v) => v && v.constructor == Object ? Object.fromEntries(Object.entries(v).sort()) : v);
+        function pack(T) {
+            const P = {}, put = (id, k, v) => { if (v !== undefined) (P[id] = P[id] || {})[k] = v };
+            for (const d in T.day) for (const k in T.day[d]) put('w_' + mon(d), d + '|' + k, T.day[d][k]);
+            for (const d in T.log) for (const k in T.log[d]) put('w_' + mon(d), d + '|L:' + k, T.log[d][k]);
+            for (const f of T.focus) put('w_' + mon(f.d), f.d + '|F:' + (f.id || f.min + f.on), f);
+            for (const w in T.wk) for (const k in T.wk[w]) put('w_' + w, 'wk|' + k, T.wk[w][k]);
+            for (const m in T.mo) P['m_' + m] = { ...T.mo[m] };
+            T.habits.forEach((h, i) => P['h_' + h.id] = { ...h, o: i }); P.set = { ...T.set }; P.t = { v: T.timer }; return P
+        }
+        function current() { const P = pack(S); for (const id in base) if (!P[id]) P[id] = id[0] == 'h' ? { deleted: 1 } : {}; return P }
+        function apply(id, o) {
+            const k = id.slice(2);
+            if (id == 'set') S.set = { ...o }; else if (id == 't') S.timer = o.v || null; else if (id[0] == 'm') S.mo[k] = { ...o };
+            else if (id[0] == 'h') { const i = S.habits.findIndex(h => h.id == k); if (o.deleted) { if (i >= 0) S.habits.splice(i, 1) } else if (i >= 0) S.habits[i] = { ...o, id: k }; else S.habits.push({ ...o, id: k }); S.habits.sort((a, b) => (a.o ?? 99) - (b.o ?? 99)) }
+            else {
+                const ds = range(k, 7); ds.forEach(d => { delete S.day[d]; delete S.log[d] }); delete S.wk[k]; S.focus = S.focus.filter(f => !ds.includes(f.d));
+                for (const key in o) { const [d, f] = key.split('|'), v = o[key]; if (d == 'wk') (S.wk[k] = S.wk[k] || {})[f] = v; else if (f.startsWith('L:')) (S.log[d] = S.log[d] || {})[f.slice(2)] = v; else if (f.startsWith('F:')) S.focus.push(v); else (S.day[d] = S.day[d] || {})[f] = v }
+            }
+        }
+        const keep = () => { try { localStorage.setItem(KEY, J(S)); localStorage.setItem(KEY + 'base', J(base)) } catch (e) { } };
+        function say(t) { status = t; const e = $('#sync'); if (e) e.textContent = t }
+        function later() { if (!col) return; say('Saving…'); clearTimeout(timer); timer = setTimeout(flush, 700) }
+        async function flush() { if (!ready || busy) return; busy = true; try { const P = current(); for (const id in P) if (J(P[id]) != J(base[id])) { const o = JSON.parse(J(P[id])); await col.doc(id).set(o); base[id] = o } keep(); say('Synced across devices') } catch (e) { say('Not synced yet, saved on this device'); timer = setTimeout(flush, 15000) } busy = false }
+        function receive(snap) {
+            if (snap.metadata && snap.metadata.fromCache) return; const P = current(); let changed = false;
+            for (const doc of snap.docs) {
+                const id = doc.id, r = JSON.parse(J(doc.data())), l = P[id] || {}, b = base[id] || {}, m = { ...r };
+                for (const k of new Set([...Object.keys(l), ...Object.keys(b)])) if (J(l[k]) != J(b[k])) { if (k in l) m[k] = l[k]; else delete m[k] }
+                base[id] = r; if (J(m) != J(l)) { apply(id, m); changed = true }
+            }
+            ready = true; keep(); if (changed) { if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) stale = true; else render() } later()
+        }
+        async function connect() {
+            try { base = JSON.parse(localStorage.getItem(KEY + 'base')) } catch (e) { }
+            base = base || pack({ habits: seed.map(h => ({ ...h })), day: {}, log: {}, wk: {}, mo: {}, focus: [], set: { theme: 'light', protein: 100 }, timer: null });
+            if (seed[0] && !base.h_h0) base = pack({ habits: seed, day: {}, log: {}, wk: {}, mo: {}, focus: [], set: { theme: 'light', protein: 100 }, timer: null });
+            try {
+                const db = await window.claude?.use('db'), user = await window.claude?.use('user'); if (!db || !user) return say('Sync unavailable here, saved on this device');
+                say('Connecting…'); col = db.collection('data/users/' + await user.id()); col.onSnapshot(receive, () => say('Sync interrupted. Reload to reconnect'))
+            } catch (e) { say('Sync unavailable here, saved on this device') }
+        }
+        document.addEventListener('focusout', () => setTimeout(() => { if (stale && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { stale = false; render() } }, 200));
 
-let changeTop=false;
-function top3(){const all=S.habits.filter(h=>!h.paused&&h.type=='d'),mine=all.filter(h=>S.set['nn_'+h.id]),pick=changeTop||!mine.length;const body=pick?`<p class="mut">Choose up to three daily habits.</p><p class="row">${all.map(h=>btn('nn',esc(h.n),h.id,S.set['nn_'+h.id])).join('')}</p>${mine.length?btn('nnedit','Save my three'):''}`:mine.map(h=>{const v=done(h.id,today);return`<div class="row" style="margin:8px 0"><div class="grow">${v?'✅':'⭐'} ${esc(h.n)}<div class="mut">Smallest: ${esc(h.min||'not set')}</div></div>${btn('nnfull','Done',h.id,v==1)}${btn('nnmin','Minimum',h.id,v==2)}</div>`}).join('')+`<p>${mine.filter(h=>done(h.id,today)).length==mine.length?'All done for today. You kept your promise.':'Even the smallest version counts.'}</p>${btn('nnedit','Change')}`;return`<div style="grid-column:1/-1">${win('My top 3 non-negotiables','peach',body)}</div>`}
-function glance(){const row=(label,sub,k)=>`<div class="row" style="margin:8px 0"><div class="grow">${label}${sub?`<div class="mut">${sub}</div>`:''}</div>${btn('tick',S.set[k]?'Done ✓':'Done',k,S.set[k])}</div>`,none=t=>`<p class="mut">${t}</p>`;
-const per={w:[mon(today),'This week'],m:[today.slice(0,7),'This month'],q:[today.slice(0,4)+'-Q'+Math.ceil(+today.slice(5,7)/3),'This quarter']};
-const ch=list('chore_').map(c=>({...c,key:'cd_'+c.k.slice(6)+'_'+per[c.f][0]})).filter(c=>!S.set[c.key]).sort((a,b)=>'wmq'.indexOf(a.f)-'wmq'.indexOf(b.f));
-const tasks=list('task_').filter(t=>!S.set['td_'+t.k.slice(5)]).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
-const goals=list('ch_').filter(c=>range(c.start,c.days).includes(today));
-return win('Work to-do ('+tasks.length+')','lilac',(tasks.map(t=>row(esc(t.n),t.p+' priority'+(t.due?', '+(t.due<today?'past deadline ':'due ')+dt(t.due).toLocaleDateString('en-IE',{day:'numeric',month:'short'}):''),'td_'+t.k.slice(5))).join('')||none('Nothing open.'))+btn('go','Open work','Work'))+win('Chores left ('+ch.length+')','mint',(ch.map(c=>row(esc(c.n),per[c.f][1],c.key)).join('')||none('Nothing left to do.'))+btn('go','Open chores','Chores'))+win('Challenges today','peach',(goals.map(c=>row(esc(c.n),'Day '+(range(c.start,c.days).indexOf(today)+1)+' of '+c.days,'ci_'+c.k.slice(3)+'_'+today)).join('')||none('No active challenges.'))+btn('go','Open challenges','Challenges'))}
-let mt='month';
-const SPLIT=['Upper','Lower','','Upper','Lower','',''];
-const opts=v=>['','Upper','Lower','Cardio','HIIT','Abs','Other','Rest'].map(o=>`<option value="${o||'Rest'}" ${(v||'Rest')==(o||'Rest')?'selected':''}>${o||'—'}</option>`).filter((o,i)=>i).join('');
-const gym=d=>{const v=S.set['gx_'+d]??S.set['split_'+(dt(d).getDay()+6)%7]??SPLIT[(dt(d).getDay()+6)%7];return v=='Rest'?'':v};
-const endOf=t=>{const e=S.set['tr_'+t.k.slice(5)]||t.end;return e&&e>t.date?e:t.date};
-const trips=d=>list('trip_').filter(t=>d>=t.date&&d<=endOf(t)).map(t=>({...t,to:endOf(t)}));
-const eur=n=>'€'+(+n||0).toLocaleString('en-IE',{maximumFractionDigits:2}),sum=l=>l.reduce((a,e)=>a+(+e.a||0),0);
-const spent=w=>Object.keys(w).filter(k=>k.startsWith('x_')).map(k=>({...w[k],k})).sort((a,b)=>a.d.localeCompare(b.d));
-function moneyClick(a,v){const val=i=>$('#'+i).value.trim(),bad=t=>{$('#msg')&&($('#msg').textContent=t);return false},m=D.slice(0,7),w=mon(D),id=Date.now();
-if(a=='spend'){const amt=+val('ea'),d=val('ed');if(!(amt>0)||!d)return bad('Add an amount and a date.');(S.wk[mon(d)]=S.wk[mon(d)]||{})['x_'+id]={a:amt,cat:val('ec'),n:val('en'),d,imp:val('ei')};D=d}
-else if(a=='unspend')delete S.wk[w][v];
-else if(a=='bill'){const n=val('bn'),amt=+val('ba');if(!n||!(amt>0))return bad('Add the bill name and amount.');(S.mo[m]=S.mo[m]||{})['b_'+id]={n,a:amt}}
-else if(a=='unbill')delete S.mo[m][v];
-else if(a=='copym'){const prev=add(m+'-01',-1).slice(0,7),o=S.mo[prev]||{},c=S.mo[m]=S.mo[m]||{};for(const k in o)if((k=='salary'||k=='budget'||k.startsWith('b_'))&&!c[k])c[k]=o[k]}
-else if(a=='sav'){const n=val('sn'),target=+val('st'),amt=+val('sa'),due=val('sd');if(!n||!(target>0)||!(amt>0)||!due)return bad('Add a name, target, amount and deadline.');S.set['sav_'+id]={n,target,amt,due,f:val('sf'),have:+val('sh')||0,start:today}}
-else if(a=='dep'){const amt=+val('d'+v);if(!(amt>0))return false;S.set['sd_'+v+'_'+id]={a:amt,d:today}}
-return true}
-function backupNote(){const last=S.set.bk;if(!Object.keys(S.log).length||(last&&last>add(today,-14)))return'';return`<div class="card row"><span class="grow">💾 ${last?'Your last backup was '+dt(last).toLocaleDateString('en-IE',{day:'numeric',month:'short'}):'You haven’t made a backup yet'}.</span>${btn('go','Back up now','Settings')}${btn('bkdone','I’ve saved it')}</div>`}
-document.body.insertAdjacentHTML('beforeend',`<button data-a="qopen" id="fab" aria-label="Quick add">+</button><div id="qa" class="card" hidden><h3>Quick add</h3><p>${btn('qwater','💧 250 ml water')}</p><div class="row"><input id="qamt" type="number" min="0" step="0.01" placeholder="€ amount" aria-label="Amount"><select id="qcat" aria-label="Category">${['Groceries','Eating out','Transport','Shopping','Health','Fun','Other'].map(c=>`<option>${c}</option>`).join('')}</select><label><input id="qimp" type="checkbox" style="display:inline;min-height:0"> Impulse</label>${btn('qspend','Add spending')}</div><p class="row"><input id="qtask" class="grow" placeholder="Work task" aria-label="Work task">${btn('qtaskadd','Add task')}</p><p class="row"><input id="qline" class="grow" placeholder="A line for your journal" aria-label="Journal line">${btn('qlineadd','Add line')}</p><p id="qmsg" role="status"></p>${btn('qopen','Close')}</div>`);
-function quick(a){const say=t=>$('#qmsg').textContent=t,id=Date.now();
-if(a=='qwater'){const d=S.day[today]=S.day[today]||{};d.water=(+d.water||0)+250;say('Water: '+d.water/1000+' L today')}
-else if(a=='qspend'){const amt=+$('#qamt').value;if(!(amt>0))return say('Add an amount.');(S.wk[mon(today)]=S.wk[mon(today)]||{})['x_'+id]={a:amt,cat:$('#qcat').value,n:'',d:today,imp:$('#qimp').checked?'1':''};$('#qamt').value='';$('#qimp').checked=false;say('Spending added')}
-else if(a=='qtaskadd'){const n=$('#qtask').value.trim();if(!n)return say('Type the task first.');S.set['task_'+id]={n,p:'Medium',due:'',start:today};$('#qtask').value='';say('Task added')}
-else{const t=$('#qline').value.trim();if(!t)return say('Write a line first.');const d=S.day[today]=S.day[today]||{};d.note=d.note?d.note+'\n'+t:t;$('#qline').value='';say('Added to today’s journal')}}
-const SEG=[[0,59,'Winter','#C9D8E6','#F4F6F8'],[59,151,'Spring','#D8E9DA','#A9C58F'],[151,243,'Summer','#BFE0EE','#C9B86A'],[243,334,'Autumn','#F0D3B4','#B9814F'],[334,365,'Winter','#AFC0D8','#EEF2F6']];
-const X=d=>30+d/365*540;
-const yearDay=()=>Math.max(0,Math.min(365,Math.round((dt(today)-dt('2027-01-01'))/864e5)+1));
-const caption=n=>n?'Day '+n+' of 365 · '+SEG.find(g=>n<=g[1])[2]+' · '+(365-n)+' steps to go':'Your first step is on 1 January 2027';
-const ROSE=[['#D92D3A','#8E1B2A'],['#F78DB4','#C24A78'],['#FFFFFF','#BFC0D2']];
-let roses=[],preview=0,frame=0,pt0=0;
-function walk(){const n=yearDay();roses=range('2027-01-01',n).map(d=>{const p=score(d).p;return p>=80?0:p>=50?1:2});setTimeout(farm,0);
-const c=k=>roses.filter(r=>r==k).length;
-return`<section class="win" style="grid-column:1/-1"><header style="background:var(--peach)"><span>My rose farm 2027</span><span aria-hidden="true">♡</span></header><div style="background:#8A5530;overflow-x:auto;padding:6px">
+        let changeTop = false;
+        function top3() { const all = S.habits.filter(h => !h.paused && h.type == 'd'), mine = all.filter(h => S.set['nn_' + h.id]), pick = changeTop || !mine.length; const body = pick ? `<p class="mut">Choose up to three daily habits.</p><p class="row">${all.map(h => btn('nn', esc(h.n), h.id, S.set['nn_' + h.id])).join('')}</p>${mine.length ? btn('nnedit', 'Save my three') : ''}` : mine.map(h => { const v = done(h.id, today); return `<div class="row" style="margin:8px 0"><div class="grow">${v ? '✅' : '⭐'} ${esc(h.n)}<div class="mut">Smallest: ${esc(h.min || 'not set')}</div></div>${btn('nnfull', 'Done', h.id, v == 1)}${btn('nnmin', 'Minimum', h.id, v == 2)}</div>` }).join('') + `<p>${mine.filter(h => done(h.id, today)).length == mine.length ? 'All done for today. You kept your promise.' : 'Even the smallest version counts.'}</p>${btn('nnedit', 'Change')}`; return `<div style="grid-column:1/-1">${win('My top 3 non-negotiables', 'peach', body)}</div>` }
+        function glance() {
+            const row = (label, sub, k) => `<div class="row" style="margin:8px 0"><div class="grow">${label}${sub ? `<div class="mut">${sub}</div>` : ''}</div>${btn('tick', S.set[k] ? 'Done ✓' : 'Done', k, S.set[k])}</div>`, none = t => `<p class="mut">${t}</p>`;
+            const per = { w: [mon(today), 'This week'], m: [today.slice(0, 7), 'This month'], q: [today.slice(0, 4) + '-Q' + Math.ceil(+today.slice(5, 7) / 3), 'This quarter'] };
+            const ch = list('chore_').map(c => ({ ...c, key: 'cd_' + c.k.slice(6) + '_' + per[c.f][0] })).filter(c => !S.set[c.key]).sort((a, b) => 'wmq'.indexOf(a.f) - 'wmq'.indexOf(b.f));
+            const tasks = list('task_').filter(t => !S.set['td_' + t.k.slice(5)]).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+            const goals = list('ch_').filter(c => range(c.start, c.days).includes(today));
+            return win('Work to-do (' + tasks.length + ')', 'lilac', (tasks.map(t => row(esc(t.n), t.p + ' priority' + (t.due ? ', ' + (t.due < today ? 'past deadline ' : 'due ') + dt(t.due).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' }) : ''), 'td_' + t.k.slice(5))).join('') || none('Nothing open.')) + btn('go', 'Open work', 'Work')) + win('Chores left (' + ch.length + ')', 'mint', (ch.map(c => row(esc(c.n), per[c.f][1], c.key)).join('') || none('Nothing left to do.')) + btn('go', 'Open chores', 'Chores')) + win('Challenges today', 'peach', (goals.map(c => row(esc(c.n), 'Day ' + (range(c.start, c.days).indexOf(today) + 1) + ' of ' + c.days, 'ci_' + c.k.slice(3) + '_' + today)).join('') || none('No active challenges.')) + btn('go', 'Open challenges', 'Challenges'))
+        }
+        let mt = 'month';
+        const SPLIT = ['Upper', 'Lower', '', 'Upper', 'Lower', '', ''];
+        const opts = v => ['', 'Upper', 'Lower', 'Cardio', 'HIIT', 'Abs', 'Other', 'Rest'].map(o => `<option value="${o || 'Rest'}" ${(v || 'Rest') == (o || 'Rest') ? 'selected' : ''}>${o || '—'}</option>`).filter((o, i) => i).join('');
+        const gym = d => { const v = S.set['gx_' + d] ?? S.set['split_' + (dt(d).getDay() + 6) % 7] ?? SPLIT[(dt(d).getDay() + 6) % 7]; return v == 'Rest' ? '' : v };
+        const endOf = t => { const e = S.set['tr_' + t.k.slice(5)] || t.end; return e && e > t.date ? e : t.date };
+        const trips = d => list('trip_').filter(t => d >= t.date && d <= endOf(t)).map(t => ({ ...t, to: endOf(t) }));
+        const eur = n => '€' + (+n || 0).toLocaleString('en-IE', { maximumFractionDigits: 2 }), sum = l => l.reduce((a, e) => a + (+e.a || 0), 0);
+        const spent = w => Object.keys(w).filter(k => k.startsWith('x_')).map(k => ({ ...w[k], k })).sort((a, b) => a.d.localeCompare(b.d));
+        function moneyClick(a, v) {
+            const val = i => $('#' + i).value.trim(), bad = t => { $('#msg') && ($('#msg').textContent = t); return false }, m = D.slice(0, 7), w = mon(D), id = Date.now();
+            if (a == 'spend') { const amt = +val('ea'), d = val('ed'); if (!(amt > 0) || !d) return bad('Add an amount and a date.'); (S.wk[mon(d)] = S.wk[mon(d)] || {})['x_' + id] = { a: amt, cat: val('ec'), n: val('en'), d, imp: val('ei') }; D = d }
+            else if (a == 'unspend') delete S.wk[w][v];
+            else if (a == 'bill') { const n = val('bn'), amt = +val('ba'); if (!n || !(amt > 0)) return bad('Add the bill name and amount.'); (S.mo[m] = S.mo[m] || {})['b_' + id] = { n, a: amt } }
+            else if (a == 'unbill') delete S.mo[m][v];
+            else if (a == 'copym') { const prev = add(m + '-01', -1).slice(0, 7), o = S.mo[prev] || {}, c = S.mo[m] = S.mo[m] || {}; for (const k in o) if ((k == 'salary' || k == 'budget' || k.startsWith('b_')) && !c[k]) c[k] = o[k] }
+            else if (a == 'sav') { const n = val('sn'), target = +val('st'), amt = +val('sa'), due = val('sd'); if (!n || !(target > 0) || !(amt > 0) || !due) return bad('Add a name, target, amount and deadline.'); S.set['sav_' + id] = { n, target, amt, due, f: val('sf'), have: +val('sh') || 0, start: today } }
+            else if (a == 'dep') { const amt = +val('d' + v); if (!(amt > 0)) return false; S.set['sd_' + v + '_' + id] = { a: amt, d: today } }
+            return true
+        }
+        function backupNote() { const last = S.set.bk; if (!Object.keys(S.log).length || (last && last > add(today, -14))) return ''; return `<div class="card row"><span class="grow">💾 ${last ? 'Your last backup was ' + dt(last).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' }) : 'You haven’t made a backup yet'}.</span>${btn('go', 'Back up now', 'Settings')}${btn('bkdone', 'I’ve saved it')}</div>` }
+        document.body.insertAdjacentHTML('beforeend', `<button data-a="qopen" id="fab" aria-label="Quick add">+</button><div id="qa" class="card" hidden><h3>Quick add</h3><p>${btn('qwater', '💧 250 ml water')}</p><div class="row"><input id="qamt" type="number" min="0" step="0.01" placeholder="€ amount" aria-label="Amount"><select id="qcat" aria-label="Category">${['Groceries', 'Eating out', 'Transport', 'Shopping', 'Health', 'Fun', 'Other'].map(c => `<option>${c}</option>`).join('')}</select><label><input id="qimp" type="checkbox" style="display:inline;min-height:0"> Impulse</label>${btn('qspend', 'Add spending')}</div><p class="row"><input id="qtask" class="grow" placeholder="Work task" aria-label="Work task">${btn('qtaskadd', 'Add task')}</p><p class="row"><input id="qline" class="grow" placeholder="A line for your journal" aria-label="Journal line">${btn('qlineadd', 'Add line')}</p><p id="qmsg" role="status"></p>${btn('qopen', 'Close')}</div>`);
+        function quick(a) {
+            const say = t => $('#qmsg').textContent = t, id = Date.now();
+            if (a == 'qwater') { const d = S.day[today] = S.day[today] || {}; d.water = (+d.water || 0) + 250; say('Water: ' + d.water / 1000 + ' L today') }
+            else if (a == 'qspend') { const amt = +$('#qamt').value; if (!(amt > 0)) return say('Add an amount.'); (S.wk[mon(today)] = S.wk[mon(today)] || {})['x_' + id] = { a: amt, cat: $('#qcat').value, n: '', d: today, imp: $('#qimp').checked ? '1' : '' }; $('#qamt').value = ''; $('#qimp').checked = false; say('Spending added') }
+            else if (a == 'qtaskadd') { const n = $('#qtask').value.trim(); if (!n) return say('Type the task first.'); S.set['task_' + id] = { n, p: 'Medium', due: '', start: today }; $('#qtask').value = ''; say('Task added') }
+            else { const t = $('#qline').value.trim(); if (!t) return say('Write a line first.'); const d = S.day[today] = S.day[today] || {}; d.note = d.note ? d.note + '\n' + t : t; $('#qline').value = ''; say('Added to today’s journal') }
+        }
+        const SEG = [[0, 59, 'Winter', '#C9D8E6', '#F4F6F8'], [59, 151, 'Spring', '#D8E9DA', '#A9C58F'], [151, 243, 'Summer', '#BFE0EE', '#C9B86A'], [243, 334, 'Autumn', '#F0D3B4', '#B9814F'], [334, 365, 'Winter', '#AFC0D8', '#EEF2F6']];
+        const X = d => 30 + d / 365 * 540;
+        const yearDay = () => Math.max(0, Math.min(365, Math.round((dt(today) - dt('2027-01-01')) / 864e5) + 1));
+        const caption = n => n ? 'Day ' + n + ' of 365 · ' + SEG.find(g => n <= g[1])[2] + ' · ' + (365 - n) + ' steps to go' : 'Your first step is on 1 January 2027';
+        const ROSE = [['#D92D3A', '#8E1B2A'], ['#F78DB4', '#C24A78'], ['#FFFFFF', '#BFC0D2']];
+        let roses = [], preview = 0, frame = 0, pt0 = 0;
+        function walk() {
+            const n = yearDay(); roses = range('2027-01-01', n).map(d => { const p = score(d).p; return p >= 80 ? 0 : p >= 50 ? 1 : 2 }); setTimeout(farm, 0);
+            const c = k => roses.filter(r => r == k).length;
+            return `<section class="win" style="grid-column:1/-1"><header style="background:var(--peach)"><span>My rose farm 2027</span><span aria-hidden="true">♡</span></header><div style="background:#8A5530;overflow-x:auto;padding:6px">
 <canvas id="farm" width="506" height="124" style="width:100%;min-width:480px;display:block;image-rendering:pixelated;border:3px solid #4A2A18" role="img" aria-label="Pixel farm with one rose planted for each day of 2027"></canvas></div><div class="row">
-<p id="walktext" role="status">${n?'Day '+n+' of 365':'Planting starts on 1 January 2027'}</p><p class="mut">🌹 ${c(0)} red (80%+) · 🌸 ${c(1)} pink (50–79%) · 🤍 ${c(2)} white (under 50%)</p><button id="play">▶ Preview a full year</button></div></section>`}
-function farm(){const cv=$('#farm');if(!cv)return;const g=cv.getContext('2d'),r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},
-speck=(x0,y0,w,h,c,n)=>{for(let k=0;k<n;k++)r(x0+(k*53)%w,y0+(k*31+k*k*7)%h,2,1,c)},
-tree=(x,y,a,b,c)=>{r(x+9,y+22,6,14,'#6B3F22');r(x+3,y,18,28,a);r(x-2,y+6,28,17,a);r(x+4,y+3,14,19,b);r(x+6,y+5,5,4,c);r(x+15,y+13,4,3,c);r(x+5,y+17,3,3,c)};
-r(0,0,506,124,'#E2A94B');speck(86,0,420,124,'#C98C35',170);speck(86,0,420,124,'#F4CB72',80);
-r(0,0,84,124,'#6DB33F');speck(0,0,80,122,'#4E9230',60);speck(0,0,80,122,'#A5D95A',40);
-for(let k=0;k<12;k++){const x=(k*31)%74+2,y=92+(k*13)%28;r(x,y,3,3,k%2?'#FFF':'#F6B8E6');r(x+1,y+1,1,1,'#F6CF62')}
-tree(5,3,'#2F6B2A','#4C9636','#86C64A');tree(54,2,'#A9529C','#D77BC6','#F6B8E6');
-r(13,58,56,30,'#4A2A18');r(15,59,52,28,'#B5722F');for(let y=64;y<87;y+=5)r(15,y,52,1,'#8A5220');
-for(let k=0;k<5;k++)r(9+k*4,57-k*4,64-k*8,5,k%2?'#9C3526':'#B9452F');r(55,37,7,9,'#7A6A66');
-r(35,67,13,21,'#4A2A18');r(37,69,9,19,'#C9853B');r(43,78,2,2,'#F6CF62');
-[19,53].forEach(x=>{r(x,66,11,11,'#4F6B36');r(x+2,68,7,7,'#A9DCEB');r(x+5,68,1,7,'#4F6B36')});
-for(let y=4;y<120;y+=14){r(81,y,5,11,'#7A4A22');r(81,y,5,2,'#C9853B')}r(82,0,2,124,'#9C6230');
-g.font='8px "Pixelify Sans",monospace';
-const now=preview?Math.min(365,Math.round((Date.now()-pt0)/33)):roses.length;let day=0,at=[42,112];
-for(let m=0;m<12;m++){const bx=90+(m%6)*69,by=12+Math.floor(m/6)*58,len=new Date(2027,m+1,0).getDate();
-r(bx-3,by-2,69,49,'#5E3214');r(bx-2,by-1,67,47,'#A9672F');g.fillStyle='#4A2A18';g.fillText(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m],bx,by-4);
-for(let i=0;i<len;i++,day++){const x=bx+(i%7)*9,y=by+Math.floor(i/7)*9;r(x+1,y+1,7,7,'#84491F');r(x+2,y+6,5,1,'#5E3214');
-if(day<now){const col=ROSE[preview?[0,0,1,0,2,1][(day*7+m)%6]:roses[day]];r(x+4,y+4,1,4,'#2F6B2A');r(x+2,y+5,2,2,'#4C9636');r(x+5,y+6,2,1,'#4C9636');r(x+2,y+1,5,3,col[0]);r(x+3,y,3,5,col[0]);r(x+3,y+2,3,1,col[1]);r(x+4,y+1,1,1,col[1])}
-if(day==Math.max(0,now-1)&&now)at=[x+4,y+8]}}
-const bend=frame%2&&now<365?2:0,x=at[0]+3,y=at[1]-19,u=(a,b,w,h,c)=>r(x+a,y+b+(b<13?bend:0),w,h,c);
-r(x,y+18,12,2,'rgba(60,30,10,.35)');const K='#3A1E12';
-u(1,2,10,13,K);u(2,3,8,11,'#A84E24');
-u(2,16,3,4,K);u(7,16,3,4,K);u(3,16,1,3,'#F7CFA6');u(8,16,1,3,'#F7CFA6');u(2,19,3,1,'#8A3F2A');u(7,19,3,1,'#8A3F2A');
-u(1,9,10,8,K);u(3,10,6,3,'#F07FA8');u(3,12,6,2,'#3F6FB5');u(2,14,8,2,'#4F86CF');u(3,10,1,3,'#3F6FB5');u(8,10,1,3,'#3F6FB5');u(0,10,2,5,'#F7CFA6');u(10,10,2,5,'#F7CFA6');
-u(2,4,8,6,K);u(3,4,6,5,'#FFD9B8');u(2,4,2,2,'#A84E24');u(8,4,2,2,'#A84E24');u(3,6,2,1,K);u(7,6,2,1,K);u(4,7,1,1,K);u(7,7,1,1,K);u(3,8,1,1,'#F59CA4');u(8,8,1,1,'#F59CA4');u(5,8,2,1,'#C4545F');
-u(1,-1,10,5,K);u(2,0,8,3,'#F0CB62');u(2,2,8,1,'#E8639A');u(-2,3,16,3,K);u(-1,3,14,2,'#FADD84');u(8,1,3,2,'#F78DB4');
-if(bend)r(x-4,y+17,4,2,'#D92D3A')}
-setInterval(()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)frame++;if(preview&&Date.now()-pt0>15000){preview=0;const t=$('#walktext');if(t)t.textContent=yearDay()?'Day '+yearDay()+' of 365':'Planting starts on 1 January 2027'}farm()},350);
-document.addEventListener('click',e=>{if(!e.target.closest('#play'))return;preview=1;pt0=Date.now();$('#walktext').textContent='Preview with example colours. Your own roses follow your habits.';const t=setInterval(()=>{farm();if(!preview)clearInterval(t)},60)});
-function copier(kind){const w=mon(D),weeks=Object.keys(S.wk).filter(k=>k!=w&&Object.keys(S.wk[k]).some(f=>f.startsWith(kind)&&S.wk[k][f])).sort().reverse();return win(kind=='g_'?'Copy a grocery list':'Copy a meal plan','lilac',weeks.length?`<label>From which week?<select id="cw">${weeks.map(k=>`<option value="${k}">Week of ${dt(k).toLocaleDateString('en-IE',{day:'numeric',month:'short',year:'numeric'})}</option>`).join('')}</select></label>${btn('copyweek','Copy into this week',kind)}<p class="mut">${kind=='g_'?'Adds items you don’t already have on this list.':'Fills empty meals only, so nothing you’ve typed is replaced.'}</p>`:'<p class="mut">Once another week has entries, you can copy it here.</p>')+'<p></p>'}
-function dayCopy(x,i){const from=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map((n,j)=>j!=i&&['b','l','d','s'].some(m=>x['meal_'+j+'_'+m])?`<option value="${j}">${n}</option>`:'').join('');return from?`<div class="row" style="margin-top:10px"><select id="day${i}" aria-label="Copy meals from">${from}</select>${btn('copyday','Copy this day’s meals',i)}</div><div class="mut">Fills empty slots only.</div>`:''}
-const MT=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks']];
-function pick(i,t){const l=list('rec_').filter(r=>r.t==t);return l.length?`<select data-pick="${i}_${t}" aria-label="Choose a saved meal" style="width:100%;margin-top:4px"><option value="">Choose a saved meal</option>${l.map(r=>`<option value="${r.k}">${esc(r.n)}</option>`).join('')}</select>`:''}
-function recipes(){return win('Add a meal','peach',`<div class="full"><label>Meal name<input id="rn"></label><label>Type<select id="rt">${MT.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('')}</select></label><label>Ingredients, one per line as: item, shop<textarea id="ri" placeholder="Oats, Tesco"></textarea></label></div>${btn('recipe','Save meal')}<p id="msg" role="status"></p>`)+'<p></p>'+MT.map(m=>{const l=list('rec_').filter(r=>r.t==m[0]);return l.length?`<h2>${m[1]}</h2>`+l.map(r=>win(esc(r.n),'mint',`<div class="full">${area('set.ri_'+r.k.slice(4),'Ingredients (item, shop)',S.set['ri_'+r.k.slice(4)])}</div>${rm(r.k)}`)+'<p></p>').join(''):''}).join('')}
-function prune(w){const to=S.wk[w];if(!to)return;const need=new Set();Object.keys(to).filter(k=>k.startsWith('meal_')).forEach(k=>{const r=list('rec_').find(r=>r.n==to[k]);if(r)(S.set['ri_'+r.k.slice(4)]||'').split('\n').forEach(line=>{const c=line.lastIndexOf(',');need.add(((c<0?line:line.slice(0,c)).trim()+'|'+(c<0?'':line.slice(c+1).trim())).toLowerCase())})});
-Object.keys(to).filter(k=>k.startsWith('g_')&&k.split('_').length==4).forEach(k=>{if(!need.has((to[k].n+'|'+to[k].shop).toLowerCase()))delete to[k]})}
-document.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||!k.startsWith('wk.meal_'))return;const w=mon(D);prune(w);addIng(w,e.target.value);save()});
-function addIng(w,name){const r=list('rec_').find(r=>r.n==name);if(!r)return;const to=S.wk[w]=S.wk[w]||{},key=(n,s)=>(n+'|'+s).toLowerCase(),have=Object.keys(to).filter(k=>k.startsWith('g_')).map(k=>key(to[k].n,to[k].shop));(S.set['ri_'+r.k.slice(4)]||'').split('\n').forEach((line,i)=>{const c=line.lastIndexOf(','),n=(c<0?line:line.slice(0,c)).trim(),shop=c<0?'':line.slice(c+1).trim();if(n&&!have.includes(key(n,shop))){to['g_'+Date.now()+'_'+r.k.slice(4)+'_'+i]={n,shop,got:false};have.push(key(n,shop))}})}
-document.addEventListener('change',e=>{const p=e.target.dataset.pick,r=p&&S.set[e.target.value];if(!r)return;const w=mon(D);(S.wk[w]=S.wk[w]||{})['meal_'+p]=r.n;prune(w);addIng(w,r.n);save();render()});
-function sleep(e){if(!e.bed||!e.wake)return 0;const m=s=>+s.slice(0,2)*60+ +s.slice(3);return((m(e.wake)-m(e.bed)+1440)%1440)/60}
-function render(){document.documentElement.dataset.theme=S.set.theme;$('#nav').innerHTML=['Home','My Day','Trips','Challenges','Journal','Settings'].map(p=>btn('go',p,p,p==page)).join('');$('#m').className=page=='Home'?'home':'';$('#m').innerHTML=(canSave?'':'<div class="card">This browser isn’t saving data. Copy a backup from Settings before closing.</div>')+'<div class="mut" id="sync" role="status">'+status+'</div>'+V[page]();clock()}
-function clock(){const tm=$('#time');if(tm)tm.textContent=new Date().toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'});const t=S.timer,len=(t?t.len:S.set.len||25)*60,left=t?Math.max(0,t.end?Math.round((t.end-Date.now())/1000):t.left):len;
-if(t&&t.end&&!left){S.focus.push({id:t.end,d:today,min:t.len,on:S.set.on||'Reading'});S.timer=null;save();beep();render();return}
-const c=$('#clock');if(c){c.style.background=`conic-gradient(var(--sage) ${100-left/len*100}%,var(--bg2) 0)`;c.firstChild.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}}
-let ac;function beep(){try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=528;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1.2)}catch(e){}}
-function setK(k,v){const [a,b]=k.split('.');
-if(k=='D'){if(v)D=v}else if(k=='q')q=v;
-else if(a=='h'){const h=S.habits.find(h=>h.id==edit);h[b]=b=='cat'?+v:b=='target'?Math.max(1,+v):v}
-else if(a=='set')S.set[b]=b=='len'?Math.min(180,Math.max(1,+v||25)):v;
-else{const key=a=='day'?D:a=='wk'?mon(D):D.slice(0,7);(S[a][key]=S[a][key]||{})[b]=v}
-save()}
-document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k&&!['D','q','set.len'].includes(k))setK(k,e.target.value)});
-document.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(['D','q','set.len','h.type'].includes(k)||/^set\.(gx_|split_|tr_)/.test(k)){setK(k,e.target.value);render()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,v}=b.dataset,h=S.habits.find(h=>h.id==(edit||v));
-if(a=='go'){page=v;edit=null}else if(a=='shift')D=add(D,+v);else if(a=='today')D=today;
-else if(a=='full'||a=='min'){const l=S.log[D]=S.log[D]||{},n=a=='full'?1:2;if(l[v]==n)delete l[v];else l[v]=n}
-else if(a=='why'){edit=v;page='Habits'}else if(a=='back')edit=null;
-else if(a=='new'){edit='h'+Date.now();S.habits.push({...seed[0],id:edit,n:'New habit',type:'d',target:1,min:'',why:'',who:'',benefit:'',start:today})}
-else if(a=='pause')h.paused=!h.paused;
-else if(a=='up'){const i=S.habits.indexOf(h);let j=i-1;while(j>=0&&S.habits[j].cat!=h.cat)j--;if(j>=0)[S.habits[i],S.habits[j]]=[S.habits[j],h]}
-else if(a=='del'){if(sure==edit){S.habits=S.habits.filter(x=>x!=h);edit=sure=null}else sure=edit}
-else if(a=='trip'){const n=$('#tn').value.trim(),date=$('#td').value;if(!n||!date){$('#msg').textContent='Add a name and a date.';return}S.set['trip_'+Date.now()]={n,date,end:$('#te').value}}
-else if(a=='chal'){const n=$('#cn').value.trim(),days=Math.round(+$('#cd').value),start=$('#cs').value;if(!n||!start||!(days>=1&&days<=366)){$('#msg').textContent='Add a name, a start date and 1 to 366 days.';return}S.set['ch_'+Date.now()]={n,days,start}}
-else if(a=='tick'){if(S.set[v])delete S.set[v];else S.set[v]=1}
-else if(a=='rm'){if(sure==v){delete S.set[v];if(v.startsWith('ch_'))Object.keys(S.set).filter(k=>k.startsWith('ci_'+v.slice(3)+'_')).forEach(k=>delete S.set[k]);sure=null}else sure=v}
-else if(a=='nnedit')changeTop=!changeTop;
-else if(a=='nn'){const k='nn_'+v;changeTop=true;if(S.set[k])delete S.set[k];else if(S.habits.filter(h=>!h.paused&&h.type=='d'&&S.set['nn_'+h.id]).length<3)S.set[k]=1}
-else if(a=='nnfull'||a=='nnmin'){const l=S.log[today]=S.log[today]||{},n=a=='nnfull'?1:2;if(l[v]==n)delete l[v];else l[v]=n}
-else if(a=='freq')freq=v;
-else if(a=='shown')showDone=v=='1';
-else if(a=='chore'){const n=$('#hn').value.trim();if(!n){$('#msg').textContent='Give the chore a name.';return}S.set['chore_'+Date.now()]={n,f:freq,start:today}}
-else if(a=='task'){const n=$('#wn').value.trim();if(!n){$('#msg').textContent='Give the task a name.';return}S.set['task_'+Date.now()]={n,p:$('#wp').value,due:$('#wd').value,start:today};showDone=false}
-else if(a=='mt')mt=v;
-else if(a=='sel')D=v;
-else if(a=='seltoday')D=today;
-else if(a=='gymdone'){const l=S.log[D]=S.log[D]||{};if(l.h0==1)delete l.h0;else l.h0=1}
-else if(['spend','unspend','bill','unbill','copym','sav','dep'].includes(a)){if(!moneyClick(a,v))return}
-else if(a=='qopen')$('#qa').hidden=!$('#qa').hidden;
-else if(a=='bkdone')S.set.bk=today;
-else if(['qwater','qspend','qtaskadd','qlineadd'].includes(a))quick(a);
-else if(a=='dtab'){dtab=v;if(v=='shop')prune(mon(D))}
-else if(a=='clearmeal'){delete S.wk[mon(D)]['meal_'+v];prune(mon(D))}
-else if(a=='grocery'){const n=$('#in').value.trim();if(!n){$('#msg').textContent='Type the item name.';return}(S.wk[mon(D)]=S.wk[mon(D)]||{})['g_'+Date.now()]={n,shop:$('#is').value.trim(),got:false}}
-else if(a=='got'){const x=S.wk[mon(D)];x[v]={...x[v],got:!x[v].got}}
-else if(a=='ungrocery')delete S.wk[mon(D)][v];
-else if(a=='copyweek'){const from=S.wk[$('#cw').value]||{},w=mon(D),to=S.wk[w]=S.wk[w]||{},have=Object.keys(to).filter(k=>k.startsWith('g_')).map(k=>(to[k].n+'|'+to[k].shop).toLowerCase());Object.keys(from).filter(k=>k.startsWith(v)).forEach((k,i)=>{if(v=='meal_'){if(!to[k])to[k]=from[k]}else if(!have.includes((from[k].n+'|'+from[k].shop).toLowerCase()))to['g_'+Date.now()+'_'+i]={...from[k],got:false}});if(v=='meal_')Object.keys(to).filter(k=>k.startsWith('meal_')).forEach(k=>addIng(w,to[k]))}
-else if(a=='copyday'){const x=S.wk[mon(D)],j=$('#day'+v).value;for(const m of ['b','l','d','s'])if(!x['meal_'+v+'_'+m]&&x['meal_'+j+'_'+m])x['meal_'+v+'_'+m]=x['meal_'+j+'_'+m]}
-else if(a=='recipe'){const n=$('#rn').value.trim();if(!n){$('#msg').textContent='Give the meal a name.';return}const id=Date.now();S.set['rec_'+id]={n,t:$('#rt').value,start:today};S.set['ri_'+id]=$('#ri').value}
-else if(a=='nudge')nudge=v;
-else if(a=='goal'){const n=$('#gn').value.trim();if(!n){$('#msg').textContent='Give your goal a name.';return}S.set['goal_'+Date.now()]={n,why:$('#gw').value.trim(),start:today}}
-else if(a=='choose'){const[id,c]=v.split(':');setK('mo.k_'+id,c)}
-else if(a=='water')setK('day.water',Math.max(0,(day().water||0)+ +v));
-else if(a=='month'){const d=dt(D.slice(0,8)+'01');d.setMonth(d.getMonth()+ +v);D=iso(d)}
-else if(a=='open'){D=v;page='My Day'}else if(a=='open2')D=v;
-else if(a=='theme')S.set.theme=S.set.theme=='dark'?'light':'dark';
-else if(a=='len'){S.set.len=+v;S.timer=null}
-else if(a=='reset')S.timer=null;
-else if(a=='start'){try{ac=ac||new AudioContext();ac.resume()}catch(e){}const t=S.timer,len=S.set.len||25;if(!t)S.timer={len,end:Date.now()+len*6e4};else if(t.end){t.left=Math.round((t.end-Date.now())/1000);t.end=0}else t.end=Date.now()+t.left*1000}
-else if(a=='copy'){$('#bk').select();const ok=()=>{$('#msg').textContent='Backup copied';S.set.bk=today;save()},no=()=>$('#msg').textContent='Press copy on your device to copy the selected text';try{navigator.clipboard.writeText($('#bk').value).then(ok,no)}catch(e){no()}return}
-else if(a=='restore'){const t=$('#rs').value;let d;try{d=JSON.parse(t);if(!Array.isArray(d.habits)||!d.log||!d.day)throw 0}catch(e){$('#msg').textContent='That isn’t a complete backup. Paste the whole copied text.';return}if(sure!='r'){sure='r';b.textContent='Tap again to replace everything';return}S={...S,...d};sure=null}
-if(a!='del'&&a!='rm')sure=null;save();render();if(a=='go'||a=='why')scrollTo(0,0)});
-setInterval(()=>{const n=iso(new Date());if(n!=today){if(D==today)D=n;today=n;render()}else clock()},1000);
-render();connect();
-</script></body></html>
+<p id="walktext" role="status">${n ? 'Day ' + n + ' of 365' : 'Planting starts on 1 January 2027'}</p><p class="mut">🌹 ${c(0)} red (80%+) · 🌸 ${c(1)} pink (50–79%) · 🤍 ${c(2)} white (under 50%)</p><button id="play">▶ Preview a full year</button></div></section>`
+        }
+        function farm() {
+            const cv = $('#farm'); if (!cv) return; const g = cv.getContext('2d'), r = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h) },
+                speck = (x0, y0, w, h, c, n) => { for (let k = 0; k < n; k++)r(x0 + (k * 53) % w, y0 + (k * 31 + k * k * 7) % h, 2, 1, c) },
+                tree = (x, y, a, b, c) => { r(x + 9, y + 22, 6, 14, '#6B3F22'); r(x + 3, y, 18, 28, a); r(x - 2, y + 6, 28, 17, a); r(x + 4, y + 3, 14, 19, b); r(x + 6, y + 5, 5, 4, c); r(x + 15, y + 13, 4, 3, c); r(x + 5, y + 17, 3, 3, c) };
+            r(0, 0, 506, 124, '#E2A94B'); speck(86, 0, 420, 124, '#C98C35', 170); speck(86, 0, 420, 124, '#F4CB72', 80);
+            r(0, 0, 84, 124, '#6DB33F'); speck(0, 0, 80, 122, '#4E9230', 60); speck(0, 0, 80, 122, '#A5D95A', 40);
+            for (let k = 0; k < 12; k++) { const x = (k * 31) % 74 + 2, y = 92 + (k * 13) % 28; r(x, y, 3, 3, k % 2 ? '#FFF' : '#F6B8E6'); r(x + 1, y + 1, 1, 1, '#F6CF62') }
+            tree(5, 3, '#2F6B2A', '#4C9636', '#86C64A'); tree(54, 2, '#A9529C', '#D77BC6', '#F6B8E6');
+            r(13, 58, 56, 30, '#4A2A18'); r(15, 59, 52, 28, '#B5722F'); for (let y = 64; y < 87; y += 5)r(15, y, 52, 1, '#8A5220');
+            for (let k = 0; k < 5; k++)r(9 + k * 4, 57 - k * 4, 64 - k * 8, 5, k % 2 ? '#9C3526' : '#B9452F'); r(55, 37, 7, 9, '#7A6A66');
+            r(35, 67, 13, 21, '#4A2A18'); r(37, 69, 9, 19, '#C9853B'); r(43, 78, 2, 2, '#F6CF62');
+            [19, 53].forEach(x => { r(x, 66, 11, 11, '#4F6B36'); r(x + 2, 68, 7, 7, '#A9DCEB'); r(x + 5, 68, 1, 7, '#4F6B36') });
+            for (let y = 4; y < 120; y += 14) { r(81, y, 5, 11, '#7A4A22'); r(81, y, 5, 2, '#C9853B') } r(82, 0, 2, 124, '#9C6230');
+            g.font = '8px "Pixelify Sans",monospace';
+            const now = preview ? Math.min(365, Math.round((Date.now() - pt0) / 33)) : roses.length; let day = 0, at = [42, 112];
+            for (let m = 0; m < 12; m++) {
+                const bx = 90 + (m % 6) * 69, by = 12 + Math.floor(m / 6) * 58, len = new Date(2027, m + 1, 0).getDate();
+                r(bx - 3, by - 2, 69, 49, '#5E3214'); r(bx - 2, by - 1, 67, 47, '#A9672F'); g.fillStyle = '#4A2A18'; g.fillText(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m], bx, by - 4);
+                for (let i = 0; i < len; i++, day++) {
+                    const x = bx + (i % 7) * 9, y = by + Math.floor(i / 7) * 9; r(x + 1, y + 1, 7, 7, '#84491F'); r(x + 2, y + 6, 5, 1, '#5E3214');
+                    if (day < now) { const col = ROSE[preview ? [0, 0, 1, 0, 2, 1][(day * 7 + m) % 6] : roses[day]]; r(x + 4, y + 4, 1, 4, '#2F6B2A'); r(x + 2, y + 5, 2, 2, '#4C9636'); r(x + 5, y + 6, 2, 1, '#4C9636'); r(x + 2, y + 1, 5, 3, col[0]); r(x + 3, y, 3, 5, col[0]); r(x + 3, y + 2, 3, 1, col[1]); r(x + 4, y + 1, 1, 1, col[1]) }
+                    if (day == Math.max(0, now - 1) && now) at = [x + 4, y + 8]
+                }
+            }
+            const bend = frame % 2 && now < 365 ? 2 : 0, x = at[0] + 3, y = at[1] - 19, u = (a, b, w, h, c) => r(x + a, y + b + (b < 13 ? bend : 0), w, h, c);
+            r(x, y + 18, 12, 2, 'rgba(60,30,10,.35)'); const K = '#3A1E12';
+            u(1, 2, 10, 13, K); u(2, 3, 8, 11, '#A84E24');
+            u(2, 16, 3, 4, K); u(7, 16, 3, 4, K); u(3, 16, 1, 3, '#F7CFA6'); u(8, 16, 1, 3, '#F7CFA6'); u(2, 19, 3, 1, '#8A3F2A'); u(7, 19, 3, 1, '#8A3F2A');
+            u(1, 9, 10, 8, K); u(3, 10, 6, 3, '#F07FA8'); u(3, 12, 6, 2, '#3F6FB5'); u(2, 14, 8, 2, '#4F86CF'); u(3, 10, 1, 3, '#3F6FB5'); u(8, 10, 1, 3, '#3F6FB5'); u(0, 10, 2, 5, '#F7CFA6'); u(10, 10, 2, 5, '#F7CFA6');
+            u(2, 4, 8, 6, K); u(3, 4, 6, 5, '#FFD9B8'); u(2, 4, 2, 2, '#A84E24'); u(8, 4, 2, 2, '#A84E24'); u(3, 6, 2, 1, K); u(7, 6, 2, 1, K); u(4, 7, 1, 1, K); u(7, 7, 1, 1, K); u(3, 8, 1, 1, '#F59CA4'); u(8, 8, 1, 1, '#F59CA4'); u(5, 8, 2, 1, '#C4545F');
+            u(1, -1, 10, 5, K); u(2, 0, 8, 3, '#F0CB62'); u(2, 2, 8, 1, '#E8639A'); u(-2, 3, 16, 3, K); u(-1, 3, 14, 2, '#FADD84'); u(8, 1, 3, 2, '#F78DB4');
+            if (bend) r(x - 4, y + 17, 4, 2, '#D92D3A')
+        }
+        setInterval(() => { if (!matchMedia('(prefers-reduced-motion:reduce)').matches) frame++; if (preview && Date.now() - pt0 > 15000) { preview = 0; const t = $('#walktext'); if (t) t.textContent = yearDay() ? 'Day ' + yearDay() + ' of 365' : 'Planting starts on 1 January 2027' } farm() }, 350);
+        document.addEventListener('click', e => { if (!e.target.closest('#play')) return; preview = 1; pt0 = Date.now(); $('#walktext').textContent = 'Preview with example colours. Your own roses follow your habits.'; const t = setInterval(() => { farm(); if (!preview) clearInterval(t) }, 60) });
+        function copier(kind) { const w = mon(D), weeks = Object.keys(S.wk).filter(k => k != w && Object.keys(S.wk[k]).some(f => f.startsWith(kind) && S.wk[k][f])).sort().reverse(); return win(kind == 'g_' ? 'Copy a grocery list' : 'Copy a meal plan', 'lilac', weeks.length ? `<label>From which week?<select id="cw">${weeks.map(k => `<option value="${k}">Week of ${dt(k).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' })}</option>`).join('')}</select></label>${btn('copyweek', 'Copy into this week', kind)}<p class="mut">${kind == 'g_' ? 'Adds items you don’t already have on this list.' : 'Fills empty meals only, so nothing you’ve typed is replaced.'}</p>` : '<p class="mut">Once another week has entries, you can copy it here.</p>') + '<p></p>' }
+        function dayCopy(x, i) { const from = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((n, j) => j != i && ['b', 'l', 'd', 's'].some(m => x['meal_' + j + '_' + m]) ? `<option value="${j}">${n}</option>` : '').join(''); return from ? `<div class="row" style="margin-top:10px"><select id="day${i}" aria-label="Copy meals from">${from}</select>${btn('copyday', 'Copy this day’s meals', i)}</div><div class="mut">Fills empty slots only.</div>` : '' }
+        const MT = [['b', 'Breakfast'], ['l', 'Lunch'], ['d', 'Dinner'], ['s', 'Snacks']];
+        function pick(i, t) { const l = list('rec_').filter(r => r.t == t); return l.length ? `<select data-pick="${i}_${t}" aria-label="Choose a saved meal" style="width:100%;margin-top:4px"><option value="">Choose a saved meal</option>${l.map(r => `<option value="${r.k}">${esc(r.n)}</option>`).join('')}</select>` : '' }
+        function recipes() { return win('Add a meal', 'peach', `<div class="full"><label>Meal name<input id="rn"></label><label>Type<select id="rt">${MT.map(m => `<option value="${m[0]}">${m[1]}</option>`).join('')}</select></label><label>Ingredients, one per line as: item, shop<textarea id="ri" placeholder="Oats, Tesco"></textarea></label></div>${btn('recipe', 'Save meal')}<p id="msg" role="status"></p>`) + '<p></p>' + MT.map(m => { const l = list('rec_').filter(r => r.t == m[0]); return l.length ? `<h2>${m[1]}</h2>` + l.map(r => win(esc(r.n), 'mint', `<div class="full">${area('set.ri_' + r.k.slice(4), 'Ingredients (item, shop)', S.set['ri_' + r.k.slice(4)])}</div>${rm(r.k)}`) + '<p></p>').join('') : '' }).join('') }
+        function prune(w) {
+            const to = S.wk[w]; if (!to) return; const need = new Set(); Object.keys(to).filter(k => k.startsWith('meal_')).forEach(k => { const r = list('rec_').find(r => r.n == to[k]); if (r) (S.set['ri_' + r.k.slice(4)] || '').split('\n').forEach(line => { const c = line.lastIndexOf(','); need.add(((c < 0 ? line : line.slice(0, c)).trim() + '|' + (c < 0 ? '' : line.slice(c + 1).trim())).toLowerCase()) }) });
+            Object.keys(to).filter(k => k.startsWith('g_') && k.split('_').length == 4).forEach(k => { if (!need.has((to[k].n + '|' + to[k].shop).toLowerCase())) delete to[k] })
+        }
+        document.addEventListener('change', e => { const k = e.target.dataset.k; if (!k || !k.startsWith('wk.meal_')) return; const w = mon(D); prune(w); addIng(w, e.target.value); save() });
+        function addIng(w, name) { const r = list('rec_').find(r => r.n == name); if (!r) return; const to = S.wk[w] = S.wk[w] || {}, key = (n, s) => (n + '|' + s).toLowerCase(), have = Object.keys(to).filter(k => k.startsWith('g_')).map(k => key(to[k].n, to[k].shop)); (S.set['ri_' + r.k.slice(4)] || '').split('\n').forEach((line, i) => { const c = line.lastIndexOf(','), n = (c < 0 ? line : line.slice(0, c)).trim(), shop = c < 0 ? '' : line.slice(c + 1).trim(); if (n && !have.includes(key(n, shop))) { to['g_' + Date.now() + '_' + r.k.slice(4) + '_' + i] = { n, shop, got: false }; have.push(key(n, shop)) } }) }
+        document.addEventListener('change', e => { const p = e.target.dataset.pick, r = p && S.set[e.target.value]; if (!r) return; const w = mon(D); (S.wk[w] = S.wk[w] || {})['meal_' + p] = r.n; prune(w); addIng(w, r.n); save(); render() });
+        let jtab = 'day', opened = null;
+        const enc = t => btoa(unescape(encodeURIComponent(t))), dec = t => decodeURIComponent(escape(atob(t)));
+        const hash = t => { let h = 5381; for (const c of 'desk:' + t) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36) };
+        const jtabs = () => `<p class="row">${[['day', 'Daily'], ['month', 'Monthly letter'], ['year', 'Yearly letter']].map(t => btn('jtab', t[1], t[0], jtab == t[0])).join('')}</p>`;
+        function letters() {
+            const say = '<p id="msg" role="status"></p>';
+            if (jtab == 'month') {
+                const m = D.slice(0, 7), name = k => dt(k + '-01').toLocaleDateString('en-IE', { month: 'long', year: 'numeric' });
+                return `<h1>Monthly letter</h1>${jtabs()}<div class="row">${btn('month', 'Previous month', -1)}${btn('month', 'Next month', 1)}</div><p></p>${win('A letter for ' + name(m), 'pink', area('mo.letter', 'Dear me,', (S.mo[m] || {}).letter))}<p class="mut">Saves as you type.</p>${Object.keys(S.mo).filter(k => S.mo[k].letter).sort().reverse().map(k => btn('open2', name(k), k + '-01')).join(' ')}`
+            }
+            const y = +today.slice(0, 4), write = today.slice(5, 7) == '01' ? [y - 1, y] : [y], sealed = Object.keys(S.set).filter(k => k.startsWith('yl_')).map(k => +k.slice(3)).sort().reverse();
+            return `<h1>Yearly letter</h1>${jtabs()}${win('Passcode', 'lilac', `<p class="mut">${S.set.pin ? 'Passcode is set. To change it, enter the old one too.' : 'Choose a passcode before sealing a letter. It lets you open one early.'}</p><div class="full">${S.set.pin ? '<label>Old passcode<input id="p0" type="password"></label>' : ''}<label>${S.set.pin ? 'New passcode' : 'Passcode'}<input id="p1" type="password" autocomplete="new-password"></label></div>${btn('setpin', 'Save passcode')}`)}<p></p>${write.filter(w => !S.set['yl_' + w]).map(w => win('My ' + w + ' letter', 'peach', `<div class="full">${area('set.yd_' + w, 'Dear future me,', S.set['yd_' + w])}</div><p class="mut">Once sealed, it opens on 31 December ${w + 1} and can’t be edited.</p>${btn('seal', sure == 's' + w ? 'Tap again to seal' : 'Seal letter', w)}`) + '<p></p>').join('')}${say}${sealed.map(w => { const due = today >= (w + 1) + '-12-31', show = due || opened == w; return win((show ? '💌 ' : '🔒 ') + 'Letter from ' + w, 'pink', show ? `<p style="white-space:pre-wrap">${esc(dec(S.set['yl_' + w]))}</p>${due ? '' : btn('closeletter', 'Close')}` : `<p>Sealed until 31 December ${w + 1}.</p><div class="row"><input id="o${w}" type="password" placeholder="Passcode" aria-label="Passcode">${btn('early', 'Open early', w)}</div>`) + '<p></p>' }).join('')}`
+        }
+        function letterClick(a, v) {
+            const bad = t => { $('#msg').textContent = t; return false };
+            if (a == 'setpin') { const n = $('#p1').value; if (S.set.pin && hash($('#p0').value) != S.set.pin) return bad('The old passcode isn’t right.'); if (n.length < 4) return bad('Use at least 4 characters.'); S.set.pin = hash(n) }
+            else if (a == 'seal') { const t = (S.set['yd_' + v] || '').trim(); if (!t) return bad('Write your letter first.'); if (!S.set.pin) return bad('Save a passcode first.'); if (sure != 's' + v) { sure = 's' + v; render(); return false } S.set['yl_' + v] = enc(t); delete S.set['yd_' + v]; sure = null }
+            else if (a == 'early') { if (hash($('#o' + v).value) != S.set.pin) return bad('That passcode isn’t right.'); opened = +v }
+            return true
+        }
+        function sleep(e) { if (!e.bed || !e.wake) return 0; const m = s => +s.slice(0, 2) * 60 + +s.slice(3); return ((m(e.wake) - m(e.bed) + 1440) % 1440) / 60 }
+        function render() { document.documentElement.dataset.theme = S.set.theme; $('#nav').innerHTML = ['Home', 'My Day', 'Trips', 'Challenges', 'Journal', 'Settings'].map(p => btn('go', p, p, p == page)).join(''); $('#m').className = page == 'Home' ? 'home' : ''; $('#m').innerHTML = (canSave ? '' : '<div class="card">This browser isn’t saving data. Copy a backup from Settings before closing.</div>') + '<div class="mut" id="sync" role="status">' + status + '</div>' + V[page](); clock() }
+        function clock() {
+            const tm = $('#time'); if (tm) tm.textContent = new Date().toLocaleTimeString('en-IE', { hour: '2-digit', minute: '2-digit' }); const t = S.timer, len = (t ? t.len : S.set.len || 25) * 60, left = t ? Math.max(0, t.end ? Math.round((t.end - Date.now()) / 1000) : t.left) : len;
+            if (t && t.end && !left) { S.focus.push({ id: t.end, d: today, min: t.len, on: S.set.on || 'Reading' }); S.timer = null; save(); beep(); render(); return }
+            const c = $('#clock'); if (c) { c.style.background = `conic-gradient(var(--sage) ${100 - left / len * 100}%,var(--bg2) 0)`; c.firstChild.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') }
+        }
+        let ac; function beep() { try { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 528; g.gain.value = .15; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 1.2) } catch (e) { } }
+        function setK(k, v) {
+            const [a, b] = k.split('.');
+            if (k == 'D') { if (v) D = v } else if (k == 'q') q = v;
+            else if (a == 'h') { const h = S.habits.find(h => h.id == edit); h[b] = b == 'cat' ? +v : b == 'target' ? Math.max(1, +v) : v }
+            else if (a == 'set') S.set[b] = b == 'len' ? Math.min(180, Math.max(1, +v || 25)) : v;
+            else { const key = a == 'day' ? D : a == 'wk' ? mon(D) : D.slice(0, 7); (S[a][key] = S[a][key] || {})[b] = v }
+            save()
+        }
+        document.addEventListener('input', e => { const k = e.target.dataset.k; if (k && !['D', 'q', 'set.len'].includes(k)) setK(k, e.target.value) });
+        document.addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; if (['D', 'q', 'set.len', 'h.type'].includes(k) || /^set\.(gx_|split_|tr_)/.test(k)) { setK(k, e.target.value); render() } });
+        document.addEventListener('click', e => {
+            const b = e.target.closest('[data-a]'); if (!b) return; const { a, v } = b.dataset, h = S.habits.find(h => h.id == (edit || v));
+            if (a == 'go') { page = v; edit = null; opened = null } else if (a == 'shift') D = add(D, +v); else if (a == 'today') D = today;
+            else if (a == 'full' || a == 'min') { const l = S.log[D] = S.log[D] || {}, n = a == 'full' ? 1 : 2; if (l[v] == n) delete l[v]; else l[v] = n }
+            else if (a == 'why') { edit = v; page = 'Habits' } else if (a == 'back') edit = null;
+            else if (a == 'new') { edit = 'h' + Date.now(); S.habits.push({ ...seed[0], id: edit, n: 'New habit', type: 'd', target: 1, min: '', why: '', who: '', benefit: '', start: today }) }
+            else if (a == 'pause') h.paused = !h.paused;
+            else if (a == 'up') { const i = S.habits.indexOf(h); let j = i - 1; while (j >= 0 && S.habits[j].cat != h.cat) j--; if (j >= 0) [S.habits[i], S.habits[j]] = [S.habits[j], h] }
+            else if (a == 'del') { if (sure == edit) { S.habits = S.habits.filter(x => x != h); edit = sure = null } else sure = edit }
+            else if (a == 'trip') { const n = $('#tn').value.trim(), date = $('#td').value; if (!n || !date) { $('#msg').textContent = 'Add a name and a date.'; return } S.set['trip_' + Date.now()] = { n, date, end: $('#te').value } }
+            else if (a == 'chal') { const n = $('#cn').value.trim(), days = Math.round(+$('#cd').value), start = $('#cs').value; if (!n || !start || !(days >= 1 && days <= 366)) { $('#msg').textContent = 'Add a name, a start date and 1 to 366 days.'; return } S.set['ch_' + Date.now()] = { n, days, start } }
+            else if (a == 'tick') { if (S.set[v]) delete S.set[v]; else S.set[v] = 1 }
+            else if (a == 'rm') { if (sure == v) { delete S.set[v]; if (v.startsWith('ch_')) Object.keys(S.set).filter(k => k.startsWith('ci_' + v.slice(3) + '_')).forEach(k => delete S.set[k]); sure = null } else sure = v }
+            else if (a == 'nnedit') changeTop = !changeTop;
+            else if (a == 'nn') { const k = 'nn_' + v; changeTop = true; if (S.set[k]) delete S.set[k]; else if (S.habits.filter(h => !h.paused && h.type == 'd' && S.set['nn_' + h.id]).length < 3) S.set[k] = 1 }
+            else if (a == 'nnfull' || a == 'nnmin') { const l = S.log[today] = S.log[today] || {}, n = a == 'nnfull' ? 1 : 2; if (l[v] == n) delete l[v]; else l[v] = n }
+            else if (a == 'freq') freq = v;
+            else if (a == 'shown') showDone = v == '1';
+            else if (a == 'chore') { const n = $('#hn').value.trim(); if (!n) { $('#msg').textContent = 'Give the chore a name.'; return } S.set['chore_' + Date.now()] = { n, f: freq, start: today } }
+            else if (a == 'task') { const n = $('#wn').value.trim(); if (!n) { $('#msg').textContent = 'Give the task a name.'; return } S.set['task_' + Date.now()] = { n, p: $('#wp').value, due: $('#wd').value, start: today }; showDone = false }
+            else if (a == 'mt') mt = v;
+            else if (a == 'sel') D = v;
+            else if (a == 'seltoday') D = today;
+            else if (a == 'gymdone') { const l = S.log[D] = S.log[D] || {}; if (l.h0 == 1) delete l.h0; else l.h0 = 1 }
+            else if (['spend', 'unspend', 'bill', 'unbill', 'copym', 'sav', 'dep'].includes(a)) { if (!moneyClick(a, v)) return }
+            else if (a == 'qopen') $('#qa').hidden = !$('#qa').hidden;
+            else if (a == 'bkdone') S.set.bk = today;
+            else if (['qwater', 'qspend', 'qtaskadd', 'qlineadd'].includes(a)) quick(a);
+            else if (a == 'dtab') { dtab = v; if (v == 'shop') prune(mon(D)) }
+            else if (a == 'clearmeal') { delete S.wk[mon(D)]['meal_' + v]; prune(mon(D)) }
+            else if (a == 'grocery') { const n = $('#in').value.trim(); if (!n) { $('#msg').textContent = 'Type the item name.'; return } (S.wk[mon(D)] = S.wk[mon(D)] || {})['g_' + Date.now()] = { n, shop: $('#is').value.trim(), got: false } }
+            else if (a == 'got') { const x = S.wk[mon(D)]; x[v] = { ...x[v], got: !x[v].got } }
+            else if (a == 'ungrocery') delete S.wk[mon(D)][v];
+            else if (a == 'copyweek') { const from = S.wk[$('#cw').value] || {}, w = mon(D), to = S.wk[w] = S.wk[w] || {}, have = Object.keys(to).filter(k => k.startsWith('g_')).map(k => (to[k].n + '|' + to[k].shop).toLowerCase()); Object.keys(from).filter(k => k.startsWith(v)).forEach((k, i) => { if (v == 'meal_') { if (!to[k]) to[k] = from[k] } else if (!have.includes((from[k].n + '|' + from[k].shop).toLowerCase())) to['g_' + Date.now() + '_' + i] = { ...from[k], got: false } }); if (v == 'meal_') Object.keys(to).filter(k => k.startsWith('meal_')).forEach(k => addIng(w, to[k])) }
+            else if (a == 'copyday') { const x = S.wk[mon(D)], j = $('#day' + v).value; for (const m of ['b', 'l', 'd', 's']) if (!x['meal_' + v + '_' + m] && x['meal_' + j + '_' + m]) x['meal_' + v + '_' + m] = x['meal_' + j + '_' + m] }
+            else if (a == 'recipe') { const n = $('#rn').value.trim(); if (!n) { $('#msg').textContent = 'Give the meal a name.'; return } const id = Date.now(); S.set['rec_' + id] = { n, t: $('#rt').value, start: today }; S.set['ri_' + id] = $('#ri').value }
+            else if (a == 'jtab') { jtab = v; opened = null }
+            else if (a == 'closeletter') opened = null;
+            else if (['setpin', 'seal', 'early'].includes(a)) { if (!letterClick(a, v)) return }
+            else if (a == 'nudge') nudge = v;
+            else if (a == 'goal') { const n = $('#gn').value.trim(); if (!n) { $('#msg').textContent = 'Give your goal a name.'; return } S.set['goal_' + Date.now()] = { n, why: $('#gw').value.trim(), start: today } }
+            else if (a == 'choose') { const [id, c] = v.split(':'); setK('mo.k_' + id, c) }
+            else if (a == 'water') setK('day.water', Math.max(0, (day().water || 0) + +v));
+            else if (a == 'month') { const d = dt(D.slice(0, 8) + '01'); d.setMonth(d.getMonth() + +v); D = iso(d) }
+            else if (a == 'open') { D = v; page = 'My Day' } else if (a == 'open2') D = v;
+            else if (a == 'theme') S.set.theme = S.set.theme == 'dark' ? 'light' : 'dark';
+            else if (a == 'len') { S.set.len = +v; S.timer = null }
+            else if (a == 'reset') S.timer = null;
+            else if (a == 'start') { try { ac = ac || new AudioContext(); ac.resume() } catch (e) { } const t = S.timer, len = S.set.len || 25; if (!t) S.timer = { len, end: Date.now() + len * 6e4 }; else if (t.end) { t.left = Math.round((t.end - Date.now()) / 1000); t.end = 0 } else t.end = Date.now() + t.left * 1000 }
+            else if (a == 'copy') { $('#bk').select(); const ok = () => { $('#msg').textContent = 'Backup copied'; S.set.bk = today; save() }, no = () => $('#msg').textContent = 'Press copy on your device to copy the selected text'; try { navigator.clipboard.writeText($('#bk').value).then(ok, no) } catch (e) { no() } return }
+            else if (a == 'restore') { const t = $('#rs').value; let d; try { d = JSON.parse(t); if (!Array.isArray(d.habits) || !d.log || !d.day) throw 0 } catch (e) { $('#msg').textContent = 'That isn’t a complete backup. Paste the whole copied text.'; return } if (sure != 'r') { sure = 'r'; b.textContent = 'Tap again to replace everything'; return } S = { ...S, ...d }; sure = null }
+            if (a != 'del' && a != 'rm' && a != 'seal') sure = null; save(); render(); if (a == 'go' || a == 'why') scrollTo(0, 0)
+        });
+        setInterval(() => { const n = iso(new Date()); if (n != today) { if (D == today) D = n; today = n; render() } else clock() }, 1000);
+        render(); connect();
+    </script>
+</body>
+
+</html>
